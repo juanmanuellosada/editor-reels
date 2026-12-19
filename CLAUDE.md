@@ -109,6 +109,7 @@ Las notas técnicas que conviene recordar están en la sección "Detalles técni
 
 | Fecha | Cliente | Trabajo | Proyecto |
 |---|---|---|---|
+| 2026-12-18 | Belén Roo | "Motivos de exclusión" rehecho con fondo todo celeste (sin rosa; dos tonos de celeste para las transiciones) | `proyectos/belen-motivos-celeste` |
 | 2026-12-18 | Belén Roo | Reel animado "Plan de pago antes de julio" (calendario 30/06/2027, pausa de juicios/embargos, deuda con intereses, cierre WhatsApp) | `proyectos/belen-plan-de-pago` |
 | 2026-12-18 | Belén Roo | Reel animado "Los motivos por los que ARCA te saca del monotributo" (portada + 4 motivos + consecuencias + cierre WhatsApp) | `proyectos/belen-motivos-exclusion` |
 | 2026-12-16 | Serendipia | Reel animado "Soul Reset · Sanación a distancia" (paleta aqua real, Playfair, piano+cuencos) | `proyectos/serendipia-soul-reset` |

@@ -13,3 +13,5 @@
   - Ejemplo: el límite de 80% / 40% es sobre compras y gastos de la actividad, contra el tope de la **categoría K**.
 - Las dudas de transcripción que quedaron sin confirmar: "le" o "me" dolió, "terminan" o "terminás". Si se rehace alguno, preguntar.
 - Proyectos: `proyectos/belen-monotributo-gastos` (animado), plantillas `Belen.tsx` / `Belen2.tsx` (crudos).
+
+- 2026-12-18: pidieron rehacer "Motivos de exclusión" cambiando el **fondo rosa por celeste** (los acentos rosas de cajas y textos quedan). Versión en `proyectos/belen-motivos-celeste`. Si piden fondo celeste de nuevo, usar ese como base.

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Belén Roo — Motivos de exclusión del monotributo</title>
+<style>
+@font-face { font-family: "MS"; font-weight: 500; src: url("fnt/montserrat-latin-500-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 600; src: url("fnt/montserrat-latin-600-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 700; src: url("fnt/montserrat-latin-700-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 800; src: url("fnt/montserrat-latin-800-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 900; src: url("fnt/montserrat-latin-900-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 800; font-style: italic; src: url("fnt/montserrat-latin-800-italic.woff2"); }
+
+:root { --pink: #ec5f9b; --pink2: #d9417f; --yellow: #ffd84d; --ink: #2a2433; --cel: #7fc1d3; --red: #ff4b55; --white: #fff; --green: #25d366; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+.stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; color: #fff;
+  font-family: "MS", "Noto Color Emoji", sans-serif; -webkit-font-smoothing: antialiased; }
+.bg { position: absolute; inset: 0; }
+#bgPink { background: radial-gradient(ellipse 80% 45% at 50% 20%, rgba(255,255,255,0.4), transparent 70%), linear-gradient(170deg, #b3dcea 0%, #84c3d6 50%, #5ea9c0 100%); }
+#bgCel { background: radial-gradient(ellipse 80% 45% at 50% 15%, rgba(255,255,255,0.4), transparent 70%), linear-gradient(170deg, #bfe3ee 0%, #8fcadb 50%, #66b0c6 100%); clip-path: inset(0 0 100% 0); }
+.grid { position: absolute; inset: 0; opacity: 0.18;
+  background-image: linear-gradient(rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.9) 2px, transparent 2px);
+  background-size: 90px 90px; }
+.flash { position: absolute; inset: 0; background: rgba(255,60,70,0.35); opacity: 0; }
+
+.el { position: absolute; opacity: 0; will-change: transform, opacity; }
+.t { font-weight: 900; letter-spacing: -0.015em; line-height: 1.06; text-shadow: 0 4px 20px rgba(120,30,70,0.18); }
+.ln { display: block; overflow: hidden; padding: 0.05em 0.1em 0.12em; margin: -0.05em -0.1em -0.12em; }
+.li { display: inline-block; white-space: nowrap; will-change: transform; }
+.box { display: inline-block; padding: 0.02em 0.22em 0.07em; border-radius: 0.18em; }
+.bp { background: var(--pink2); color: #fff; }
+.by { background: var(--yellow); color: var(--ink); text-shadow: none; }
+.bw { background: #fff; color: var(--ink); text-shadow: none; }
+.head { position: absolute; left: 70px; width: 940px; text-align: center; }
+.headBox { display: inline-block; background: #fff; color: var(--ink); font-weight: 900; font-size: 54px; line-height: 1.15; padding: 22px 38px 26px; border-radius: 28px;
+  box-shadow: 0 16px 40px rgba(80,20,50,0.2); text-shadow: none; }
+.headBox b { color: var(--pink2); }
+.cap { position: absolute; left: 80px; width: 920px; text-align: center; font-weight: 800; font-size: 46px; line-height: 1.25; }
+.capBox { display: inline; background: rgba(42,36,51,0.82); color: #fff; padding: 6px 18px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-shadow: none; }
+
+.card { position: absolute; background: #fff; color: var(--ink); border-radius: 30px; box-shadow: 0 20px 50px rgba(40,60,90,0.22); text-shadow: none; }
+.node { display: flex; align-items: center; gap: 18px; padding: 24px 30px; font-weight: 800; font-size: 38px; white-space: nowrap; }
+.node .em { font-size: 52px; }
+.arca { position: absolute; width: 230px; height: 230px; margin: -115px; border-radius: 50%; background: var(--ink); display: grid; place-items: center;
+  font-weight: 900; font-size: 54px; letter-spacing: 0.04em; color: #fff; box-shadow: 0 0 0 16px rgba(255,255,255,0.35), 0 24px 50px rgba(20,30,50,0.35); }
+svg.links { position: absolute; left: 0; top: 0; overflow: visible; }
+.links path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 16; }
+.pkt { position: absolute; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 16px rgba(255,216,77,0.9); }
+
+.barRow { position: absolute; left: 90px; width: 900px; }
+.barLbl { font-weight: 800; font-size: 40px; margin-bottom: 14px; display: flex; justify-content: space-between; }
+.barTrack { height: 86px; border-radius: 43px; background: rgba(255,255,255,0.35); overflow: hidden; position: relative; }
+.barFill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 43px; background: #fff; }
+.chip { position: absolute; background: #fff; color: var(--ink); font-weight: 800; font-size: 40px; padding: 16px 30px; border-radius: 40px; box-shadow: 0 14px 30px rgba(80,20,50,0.25); white-space: nowrap; text-shadow: none; }
+.alert { position: absolute; left: 90px; width: 900px; height: 150px; border-radius: 34px; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; gap: 22px;
+  font-weight: 900; font-size: 64px; letter-spacing: 0.02em; box-shadow: 0 20px 50px rgba(180,20,40,0.4); text-shadow: none; }
+
+.stat { position: absolute; width: 430px; height: 520px; text-align: center; padding-top: 40px; }
+.stat svg { width: 300px; height: 300px; }
+.stat .num { position: absolute; left: 0; right: 0; top: 150px; font-weight: 900; font-size: 92px; color: var(--ink); }
+.stat .lbl { font-weight: 800; font-size: 40px; margin-top: 30px; color: var(--ink); }
+.stat .lbl small { display: block; font-weight: 600; font-size: 30px; color: #5d5866; margin-top: 4px; }
+.note { position: absolute; left: 90px; width: 900px; text-align: center; font-weight: 700; font-size: 38px; line-height: 1.3; }
+
+.flow { position: absolute; left: 140px; width: 800px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.fcard { background: #fff; color: var(--ink); border-radius: 30px; padding: 26px 40px; font-weight: 900; font-size: 52px; box-shadow: 0 18px 44px rgba(80,20,50,0.22); text-align: center; text-shadow: none; }
+.fcard .tags { display: flex; gap: 16px; justify-content: center; margin-top: 16px; }
+.fcard .tags span { font-size: 36px; font-weight: 800; background: var(--yellow); padding: 8px 24px; border-radius: 30px; }
+.stamp { position: absolute; left: 90px; width: 900px; height: 150px; border: 8px solid #fff; border-radius: 26px; display: grid; place-items: center; white-space: nowrap;
+  font-weight: 900; font-size: 52px; letter-spacing: 0.02em; color: #fff; background: rgba(217,65,127,0.92); text-shadow: none; }
+.wa { position: absolute; display: flex; align-items: center; gap: 24px; background: var(--green); color: #fff; border-radius: 70px; height: 130px; padding: 0 50px 0 26px;
+  font-weight: 800; font-size: 42px; white-space: nowrap; box-shadow: 0 20px 44px rgba(10,120,60,0.35); text-shadow: none; }
+.wa .ic { width: 86px; height: 86px; border-radius: 50%; background: rgba(255,255,255,0.22); display: grid; place-items: center; }
+.wa svg { width: 54px; height: 54px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mark { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 800; letter-spacing: 0.3em; text-shadow: none; }
+.mark small { display: block; font-weight: 600; letter-spacing: 0.34em; margin-top: 8px; }
+.float { position: absolute; font-size: 92px; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bg" id="bgPink"></div>
+  <div class="bg" id="bgCel"></div>
+  <div class="grid"></div>
+  <div class="flash" id="flash"></div>
+  <div class="bg" id="L"></div>
+  <div class="mark" id="mark" style="top:1690px;font-size:30px;opacity:.9">BELEN ROO<small style="font-size:17px">ESTUDIO CONTABLE</small></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="i-wa"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9.2 8.4c.3-.4.7-.4.9 0l.8 1.7c.1.3 0 .5-.2.7l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.4-.3.7-.2l1.7.8c.4.2.4.6 0 .9-.6.6-1.5 1-2.4.7a7.6 7.6 0 0 1-5-5c-.3-.9.1-1.8.7-2.4z"/></g>
+</defs></svg>
+<script>
+const DURATION = 46.5;
+const $ = (s) => document.getElementById(s);
+const Lr = $("L");
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const P = (t, t0, d) => clamp((t - t0) / d);
+const outQuart = (p) => 1 - Math.pow(1 - p, 4);
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const inCubic = (p) => p * p * p;
+const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const outBack = (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+function add(html, style = {}, cls = "el") { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; Object.assign(d.style, style); Lr.appendChild(d); return d; }
+const Ln = (h) => `<span class="ln"><span class="li">${h}</span></span>`;
+function vis(el, t, t0, t1, o = {}) {
+  const { dy = 50, dur = 0.55, outDur = 0.35, outDy = -40, s0 = 1, rot = 0 } = o;
+  const a = o.back ? outBack(P(t, t0, dur), o.back) : outQuart(P(t, t0, dur)), b = inCubic(P(t, t1, outDur));
+  el.style.opacity = clamp(a) * (1 - b);
+  el.style.transform = `translateY(${(1 - a) * dy + b * outDy}px) scale(${lerp(s0, 1, a)}) rotate(${rot * (1 - a)}deg)`;
+}
+function lines(el, t, t0, t1, st = 0.1) {
+  el.style.opacity = t >= t0 - 0.01 && t < t1 + 0.6 ? 1 : 0;
+  el.querySelectorAll(".li").forEach((li, i) => {
+    const a = outQuart(P(t, t0 + i * st, 0.6)), b = inCubic(P(t, t1 + i * 0.03, 0.35));
+    li.style.transform = `translateY(${(1 - a) * 115 - b * 115}%)`;
+  });
+}
+const cap = (txt, top) => add(`<span class="capBox">${txt}</span>`, { top: top + "px" }, "el cap");
+const head = (html, top) => add(`<div class="headBox">${html}</div>`, { top: top + "px" }, "el head");
+
+/* ===== tiempos de escena ===== */
+const S = [0, 5.0, 10.0, 16.0, 22.0, 27.5, 33.5, 40.0, 46.5];
+const CEL = [[S[1], S[2]], [S[3], S[4]], [S[5], S[6]], [S[7], 99]];
+const END = 99;
+
+/* extra styles for this reel */
+document.head.insertAdjacentHTML("beforeend", `<style>
+.chipM { display:inline-flex; align-items:center; gap:18px; font-weight:900; font-size:40px; letter-spacing:.06em; text-shadow:none; }
+.chipM b { display:inline-grid; place-items:center; width:84px; height:84px; border-radius:50%; background:#fff; color:#d9417f; font-size:50px; }
+.chipM span { background:#ffd84d; color:#2a2433; padding:10px 24px; border-radius:16px; }
+.txt { font-weight:800; line-height:1.14; text-align:left; }
+.txt .y { background:#ffd84d; color:#2a2433; padding:0 .16em; border-radius:.14em; text-shadow:none; }
+.txt .w { background:#fff; color:#2a2433; padding:0 .16em; border-radius:.14em; text-shadow:none; }
+.fact { position:absolute; width:600px; height:360px; background:#fff; border-radius:26px; color:#2a2433; text-shadow:none; box-shadow:0 20px 50px rgba(40,60,90,.25); padding:34px 40px; }
+.fact h4 { margin:0 0 18px; font-size:40px; font-weight:900; letter-spacing:.06em; color:#d9417f; }
+.fact i { display:block; height:18px; border-radius:9px; background:#ece6ef; margin:16px 0; }
+.ok { position:absolute; right:30px; bottom:28px; font-weight:800; font-size:32px; color:#1f9d6b; border:4px solid #1f9d6b; border-radius:14px; padding:6px 16px; transform:rotate(-6deg); }
+.bars { position:absolute; left:110px; width:860px; height:420px; }
+.bar { position:absolute; bottom:56px; width:58px; border-radius:12px 12px 4px 4px; background:rgba(255,255,255,.85); }
+.bar.k { background:#fff; box-shadow:0 0 0 5px rgba(255,216,77,.9); }
+.bar.me { background:#ff4b55; width:70px; }
+.blbl { position:absolute; bottom:6px; width:58px; text-align:center; font-weight:800; font-size:30px; text-shadow:none; }
+.techo { position:absolute; left:-10px; right:-10px; border-top:5px dashed #ffd84d; }
+.techo span { position:absolute; right:0; top:-52px; font-weight:900; font-size:30px; color:#2a2433; background:#ffd84d; padding:4px 14px; border-radius:10px; text-shadow:none; }
+.stmt { position:absolute; left:90px; width:900px; background:#fff; border-radius:30px; color:#2a2433; text-shadow:none; box-shadow:0 22px 50px rgba(80,20,50,.25); padding:26px 30px; }
+.stmt h4 { margin:0 0 10px; font-size:36px; font-weight:900; }
+.row { display:flex; justify-content:space-between; align-items:center; font-size:31px; font-weight:700; padding:16px 18px; border-radius:16px; margin:6px 0; }
+.row .m { font-weight:900; white-space:nowrap; } .row .pos { color:#1f9d6b; } .row .neg { color:#9a93a3; }
+.row .q { display:inline-grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#d9417f; color:#fff; font-weight:900; margin-left:14px; }
+.tag { position:absolute; width:420px; height:230px; }
+.ban { position:absolute; display:flex; align-items:center; gap:16px; background:#fff; color:#2a2433; border-radius:24px; padding:22px 30px; font-weight:800; font-size:38px; box-shadow:0 16px 36px rgba(40,60,90,.22); text-shadow:none; white-space:nowrap; }
+.big15 { position:absolute; display:inline-flex; align-items:center; gap:18px; background:#ffd84d; color:#2a2433; border-radius:28px; padding:22px 40px; font-weight:900; font-size:62px; text-shadow:none; box-shadow:0 18px 40px rgba(80,20,50,.25); white-space:nowrap; }
+</style>`);
+const motivo = (n, top) => add(`<div class="chipM"><b>${n}</b><span>MOTIVO ${n}</span></div>`, { left: "90px", top: top + "px" });
+
+/* ===== PORTADA ===== */
+const p0 = head(`No es solo facturar de más.`, 300);
+const p1 = add(`<div class="t" style="font-size:80px">${Ln("Estos son los motivos")}${Ln("por los que")}${Ln('<span class="box bp">ARCA</span> te excluye')}${Ln('del <span class="box by">monotributo</span> 📌')}</div>`, { left: "90px", top: "560px" });
+const FL = ["🧾", "🔍", "🚫"].map((e, i) => add(e, { left: [770, 600, 860][i] + "px", top: [1180, 1330, 1420][i] + "px" }, "float"));
+
+/* ===== INTRO ===== */
+const i1 = add(`<div class="t" style="font-size:68px;text-align:center;width:940px">${Ln("Facturar dentro del tope")}${Ln('<span class="box bp">ya no alcanza.</span>')}</div>`, { left: "70px", top: "330px" });
+const fact = add(`<div class="fact" style="left:0;top:0"><h4>FACTURA C</h4><i style="width:80%"></i><i style="width:62%"></i><i style="width:72%"></i><i style="width:45%"></i><div class="ok">✓ dentro del tope</div></div>`, { left: "240px", top: "640px", width: "600px", height: "360px" });
+const noAlc = add(`NO ALCANZA ✋`, { top: "760px" }, "el stamp");
+const i2 = cap("Estos son los motivos de exclusión que más veo. 👇", 1150);
+
+/* ===== MOTIVO 1: tope de la categoría K ===== */
+const m1c = motivo(1, 300);
+const m1t = add(`<div class="t txt" style="font-size:66px">${Ln("Superar el tope de")}${Ln("facturación de la")}${Ln('<span class="w">categoría K</span> <span style="font-size:.6em;font-weight:700">(el techo del régimen)</span>')}</div>`, { left: "90px", top: "420px" });
+const CATS = "ABCDEFGHIJK".split("");
+const bars = add(`<div class="bars" style="left:0;top:0">${CATS.map((c, i) => `<div class="bar ${c === "K" ? "k" : ""}" data-i="${i}" style="left:${i * 68}px;height:0px"></div><div class="blbl" style="left:${i * 68}px">${c}</div>`).join("")}
+  <div class="bar me" style="left:${11 * 68 + 6}px;height:0px"></div><div class="blbl" style="left:${11 * 68 + 6}px;width:70px">👤</div>
+  <div class="techo" style="bottom:${56 + 300}px"><span>techo del régimen</span></div></div>`, { left: "110px", top: "780px", width: "860px", height: "420px" });
+const m1x = cap("Ahí no hay planificación que valga: pasás al Régimen General.", 1290);
+
+/* ===== MOTIVO 2: gastos incompatibles ===== */
+const m2c = motivo(2, 290);
+const m2t = add(`<div class="t txt" style="font-size:60px">${Ln("Gastos y consumos")}${Ln('<span class="y">personales</span> incompatibles')}${Ln("con lo que declarás,")}${Ln("sin justificar.")}</div>`, { left: "90px", top: "400px" });
+const A2 = [540, 1110];
+const N2 = [
+  { h: `<span>💳</span>Tarjeta`, x: 90, y: 860, ax: 270, ay: 900 },
+  { h: `<span>💵</span>Dólares`, x: 690, y: 860, ax: 820, ay: 900 },
+  { h: `<span>🏦</span>Depósitos`, x: 70, y: 1260, ax: 290, ay: 1290 },
+  { h: `<span>📱</span>Billeteras`, x: 670, y: 1260, ax: 830, ay: 1290 },
+].map((n) => ({ ...n, el: add(`<div class="ban" style="left:0;top:0">${n.h}</div>`, { left: n.x + "px", top: n.y + "px" }) }));
+const lk2 = add(`<svg class="links" width="1080" height="1920">${N2.map((n, i) => `<path id="l2_${i}" d="M ${n.ax} ${n.ay} L ${A2[0]} ${A2[1]}"/>`).join("")}</svg>`, { left: 0, top: 0, width: "1080px", height: "1920px" });
+const pk2 = [0, 1, 2, 3].map(() => add("", {}, "pkt"));
+const arca2 = add(`<div class="arca" style="left:0;top:0;width:200px;height:200px;margin:-100px;font-size:48px">ARCA</div>`, { left: A2[0] + "px", top: A2[1] + "px" });
+const m2x = cap("ARCA cruza tarjeta, dólares, depósitos y billeteras.", 1440);
+
+/* ===== MOTIVO 3: movimientos de terceros ===== */
+const m3c = motivo(3, 300);
+const m3t = add(`<div class="t txt" style="font-size:64px">${Ln("Movimientos bancarios")}${Ln("o acreditaciones")}${Ln('<span class="y">de terceros</span>')}${Ln("sin explicación.")}</div>`, { left: "90px", top: "410px" });
+const ROWS = [["Transferencia recibida · tercero", "+ $850.000", 1], ["Pago de servicios", "− $45.300", 0], ["Depósito en efectivo", "+ $1.200.000", 1], ["Transferencia recibida · tercero", "+ $640.000", 1]];
+const stmt = add(`<div class="stmt" style="left:0;top:0"><h4>🏦 Movimientos de tu cuenta</h4>${ROWS.map(([a, b, q]) => `<div class="row" data-q="${q}"><span>${a}</span><span class="m ${q ? "pos" : "neg"}">${b}${q ? '<span class="q">?</span>' : ""}</span></div>`).join("")}</div>`, { left: "90px", top: "850px", width: "900px" });
+const lupa = add(`🔍`, { left: "760px", top: "1000px", fontSize: "120px" }, "float");
+const m3n = add(`<div style="font-weight:600;font-size:28px;opacity:.9;text-align:center;width:900px;text-shadow:none">Montos ilustrativos</div>`, { left: "90px", top: "1440px" });
+
+/* ===== MOTIVO 4: actividad no permitida / precio unitario ===== */
+const m4c = motivo(4, 290);
+const m4t = add(`<div class="t txt" style="font-size:56px">${Ln('Hacer una <span class="y">actividad</span>')}${Ln('<span class="y">no permitida</span> en el')}${Ln("monotributo, o superar")}${Ln('el <span class="w">precio máximo de</span>')}${Ln('<span class="w">venta por unidad.</span>')}</div>`, { left: "90px", top: "400px" });
+const ban4 = add(`<div class="ban" style="left:0;top:0">🚫 Actividad no permitida</div>`, { left: "90px", top: "880px" });
+const tag4 = add(`<svg width="560" height="300" viewBox="0 0 560 300" style="overflow:visible">
+  <path id="tagp" d="M70 40 H500 Q520 40 520 60 V240 Q520 260 500 260 H70 L10 150 Z" fill="#fff" stroke="#2a2433" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="62" cy="150" r="14" fill="none" stroke="#2a2433" stroke-width="5"/>
+  <text x="300" y="118" text-anchor="middle" font-family="MS" font-weight="700" font-size="30" fill="#7a7385">precio por unidad</text>
+  <text id="price" x="300" y="200" text-anchor="middle" font-family="MS" font-weight="900" font-size="72" fill="#2a2433">$0</text>
+  <g id="warn4" opacity="0"><circle cx="520" cy="40" r="40" fill="#ff4b55" stroke="#fff" stroke-width="6"/><text x="520" y="56" text-anchor="middle" font-size="44">⚠️</text></g>
+</svg>`, { left: "260px", top: "1030px" });
+const max4 = add(`<div class="ban" style="left:0;top:0;font-size:30px;padding:14px 24px;background:#ffd84d">tope por unidad para venta de cosas muebles</div>`, { left: "200px", top: "1370px" });
+
+/* ===== CONSECUENCIAS ===== */
+const c1 = add(`<div class="t" style="font-size:84px;text-align:center;width:940px">${Ln("¿Qué pasa si")}${Ln("te excluyen? ⚠️")}</div>`, { left: "70px", top: "300px" });
+const c2 = add(`<div class="fcard">Régimen General<div class="tags"><span>IVA</span><span>+</span><span>Ganancias</span></div></div>`, { left: "0", top: "560px", width: "1080px", display: "flex", justifyContent: "center" });
+const c3 = add(`🔒 3 AÑOS SIN PODER REINGRESAR`, { top: "860px", fontSize: "44px" }, "el stamp");
+const c4 = add(`<div class="t" style="font-size:58px;text-align:center;width:940px">${Ln("Es apelable, pero hay")}${Ln("que actuar rápido")}</div>`, { left: "70px", top: "1080px" });
+const c5 = add(`<div class="big15" style="position:relative">⏱️ Tenés 15 días</div>`, { left: "0", top: "1260px", width: "1080px", display: "flex", justifyContent: "center" });
+
+/* ===== CIERRE ===== */
+const f1 = add(`<div class="t" style="font-size:92px;text-align:center;width:940px">${Ln("Lo mejor es")}${Ln('<span class="box bp">no llegar ahí.</span>')}</div>`, { left: "70px", top: "330px" });
+const f2 = add(`<div class="headBox" style="font-size:56px;line-height:1.18;padding:30px 40px 34px">Revisá tu situación <b>conmigo</b><br>antes de fin de año 📲</div>`, { left: "70px", top: "620px", width: "940px", textAlign: "center" });
+const f3 = add(`<div class="t" style="font-size:78px;text-align:center;width:940px">${Ln('y arrancá <span class="box by">2027</span>')}${Ln("tranquila/o ✨")}</div>`, { left: "70px", top: "960px" });
+const wa = add(`<div class="wa" style="left:0;top:0"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></span>Escribime por WhatsApp</div>`, { left: "0", top: "1310px" });
+
+/* ===== render ===== */
+function render(t) {
+  let clip = "inset(0 0 100% 0)";
+  for (const [a, b] of CEL) {
+    if (t >= a - 0.4 && t < b + 0.2) {
+      const i = inOutCubic(P(t, a - 0.4, 0.5)), o = inOutCubic(P(t, b - 0.35, 0.5));
+      clip = `inset(${(o * 100).toFixed(2)}% 0 ${((1 - i) * 100).toFixed(2)}% 0)`;
+    }
+  }
+  $("bgCel").style.clipPath = clip;
+  $("mark").style.opacity = 0.85;
+
+  /* portada */
+  vis(p0, t, 0.25, S[1] - 0.35, { dy: -60, back: 2 });
+  lines(p1, t, 0.6, S[1] - 0.4, 0.14);
+  FL.forEach((f, i) => { vis(f, t, 1.6 + i * 0.3, S[1] - 0.4, { dy: 80, s0: 0.3, back: 2 }); f.style.transform += ` translateY(${Math.sin(t * 2 + i) * 14}px) rotate(${Math.sin(t * 1.4 + i * 2) * 10}deg)`; });
+
+  /* intro */
+  const T1 = S[1];
+  lines(i1, t, T1 + 0.1, S[2] - 0.4, 0.15);
+  vis(fact, t, T1 + 0.5, S[2] - 0.4, { dy: 60, s0: 0.9, back: 1.5 });
+  fact.style.transform += " rotate(-2deg)";
+  const sp = P(t, T1 + 1.9, 0.3);
+  noAlc.style.opacity = sp > 0 ? 1 - P(t, S[2] - 0.4, 0.3) : 0;
+  noAlc.style.transform = `scale(${lerp(1.8, 1, inCubic(sp))}) rotate(${lerp(-12, -5, sp)}deg)`;
+  vis(i2, t, T1 + 2.6, S[2] - 0.4, { dy: 30 });
+
+  /* motivo 1 */
+  const T2 = S[2];
+  vis(m1c, t, T2 + 0.05, S[3] - 0.4, { dy: 0, s0: 0.5, back: 2 });
+  lines(m1t, t, T2 + 0.3, S[3] - 0.4, 0.12);
+  vis(bars, t, T2 + 0.9, S[3] - 0.4, { dy: 40 });
+  bars.querySelectorAll(".bar").forEach((b, i) => {
+    if (b.classList.contains("me")) {
+      const g = outBack(P(t, T2 + 2.4, 0.9), 1.3); b.style.height = 360 * g + "px";
+      b.style.boxShadow = g > 0.85 ? `0 0 0 ${4 + 3 * Math.sin(t * 10)}px rgba(255,75,85,.5)` : "none";
+    } else { const g = outCubic(P(t, T2 + 1.0 + i * 0.08, 0.5)); b.style.height = (60 + i * 24) * g + "px"; }
+  });
+  bars.querySelector(".techo").style.opacity = P(t, T2 + 2.0, 0.4);
+  vis(m1x, t, T2 + 3.4, S[3] - 0.4, { dy: 30 });
+
+  /* motivo 2 */
+  const T3 = S[3];
+  vis(m2c, t, T3 + 0.05, S[4] - 0.4, { dy: 0, s0: 0.5, back: 2 });
+  lines(m2t, t, T3 + 0.3, S[4] - 0.4, 0.12);
+  vis(arca2, t, T3 + 1.2, S[4] - 0.4, { dy: 0, s0: 0.2, back: 2 });
+  arca2.style.transform += ` scale(${1 + 0.05 * Math.sin(Math.max(0, t - T3 - 2) * 5)})`;
+  N2.forEach((n, i) => vis(n.el, t, T3 + 1.5 + i * 0.25, S[4] - 0.4, { dy: 30, s0: 0.7, back: 1.8 }));
+  lk2.style.opacity = P(t, T3 + 2.4, 0.4) * (1 - P(t, S[4] - 0.4, 0.3));
+  N2.forEach((n, i) => { $("l2_" + i).style.strokeDashoffset = -t * 40; });
+  pk2.forEach((p, i) => {
+    const ph = ((t - T3 - 2.6) * 0.6 + i * 0.25) % 1;
+    const n = N2[i]; p.style.left = lerp(n.ax, A2[0], clamp(ph)) + "px"; p.style.top = lerp(n.ay, A2[1], clamp(ph)) + "px";
+    p.style.opacity = t > T3 + 2.6 && t < S[4] - 0.4 ? Math.sin(Math.PI * clamp(ph)) : 0;
+  });
+  vis(m2x, t, T3 + 3.2, S[4] - 0.4, { dy: 30 });
+
+  /* motivo 3 */
+  const T4 = S[4];
+  vis(m3c, t, T4 + 0.05, S[5] - 0.4, { dy: 0, s0: 0.5, back: 2 });
+  lines(m3t, t, T4 + 0.3, S[5] - 0.4, 0.12);
+  vis(stmt, t, T4 + 1.0, S[5] - 0.4, { dy: 60, s0: 0.92, back: 1.4 });
+  stmt.querySelectorAll(".row").forEach((r, i) => {
+    const on = r.dataset.q === "1" ? Math.max(0, Math.sin(Math.PI * clamp((t - T4 - 2.0 - i * 0.55) / 1.4))) : 0;
+    r.style.background = `rgba(255,216,77,${0.9 * on})`;
+    const a = outQuart(P(t, T4 + 1.2 + i * 0.15, 0.4)); r.style.opacity = a; r.style.transform = `translateX(${(1 - a) * 40}px)`;
+  });
+  vis(lupa, t, T4 + 1.9, S[5] - 0.4, { dy: 20, s0: 0.4, back: 2 });
+  lupa.style.transform += ` translate(${Math.sin(t * 2.2) * 120}px, ${Math.cos(t * 1.6) * 150}px)`;
+  vis(m3n, t, T4 + 1.6, S[5] - 0.4, { dy: 10 });
+
+  /* motivo 4 */
+  const T5 = S[5];
+  vis(m4c, t, T5 + 0.05, S[6] - 0.4, { dy: 0, s0: 0.5, back: 2 });
+  lines(m4t, t, T5 + 0.3, S[6] - 0.4, 0.11);
+  vis(ban4, t, T5 + 1.4, S[6] - 0.4, { dy: 30, s0: 0.7, back: 2 });
+  ban4.style.transform += ` translateX(${t > T5 + 2.0 && t < T5 + 2.6 ? Math.sin(t * 60) * 8 : 0}px)`;
+  vis(tag4, t, T5 + 2.0, S[6] - 0.4, { dy: 40, s0: 0.85, back: 1.5 });
+  tag4.style.transform += ` rotate(${Math.sin(t * 2) * 3}deg)`;
+  const pv = inOutCubic(P(t, T5 + 2.3, 1.8));
+  $("price").textContent = "$" + Math.round(pv * 520000).toLocaleString("es-AR");
+  const over = pv > 0.8;
+  $("tagp").setAttribute("fill", over ? "#ffe3e5" : "#fff"); $("price").setAttribute("fill", over ? "#d9273f" : "#2a2433");
+  $("warn4").setAttribute("opacity", over ? 1 : 0);
+  vis(max4, t, T5 + 2.6, S[6] - 0.4, { dy: 20 });
+
+  /* consecuencias */
+  const T6 = S[6];
+  lines(c1, t, T6 + 0.1, S[7] - 0.4, 0.14);
+  vis(c2, t, T6 + 0.8, S[7] - 0.4, { dy: 50, s0: 0.8, back: 1.6 });
+  c2.querySelectorAll(".tags span").forEach((s, i) => { const a = outBack(P(t, T6 + 1.2 + i * 0.18, 0.4), 2); s.style.display = "inline-block"; s.style.transform = `scale(${a})`; });
+  const sp3 = P(t, T6 + 1.9, 0.3);
+  c3.style.opacity = sp3 > 0 ? 1 - P(t, S[7] - 0.4, 0.3) : 0;
+  c3.style.transform = `scale(${lerp(1.8, 1, inCubic(sp3))}) rotate(${lerp(-10, -3, sp3)}deg)`;
+  lines(c4, t, T6 + 3.0, S[7] - 0.4, 0.14);
+  vis(c5, t, T6 + 3.8, S[7] - 0.4, { dy: 30, s0: 0.6, back: 2.2 });
+  c5.style.transform += ` scale(${1 + 0.04 * Math.max(0, Math.sin((t - T6 - 4.2) * 6))})`;
+
+  /* cierre */
+  const T7 = S[7];
+  lines(f1, t, T7 + 0.1, END, 0.15);
+  vis(f2, t, T7 + 1.0, END, { dy: 60, s0: 0.85, back: 1.7 });
+  lines(f3, t, T7 + 2.2, END, 0.15);
+  vis(wa, t, T7 + 3.2, END, { dy: 40, s0: 0.8, back: 2 });
+  wa.style.transform += ` scale(${1 + 0.035 * Math.max(0, Math.sin((t - T7 - 3.8) * 5))})`;
+}
+
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920, 1); $("stage").style.transform = s < 1 ? `scale(${s})` : ""; }
+window.addEventListener("load", () => {
+  document.fonts.ready.then(() => {
+    const w = wa.querySelector(".wa").offsetWidth; wa.style.left = (540 - w / 2) + "px";
+    window.tl = { seek: render, duration: DURATION };
+    render(0); fit(); addEventListener("resize", fit);
+    const q = new URLSearchParams(location.search);
+    if (!q.has("render")) { const st = performance.now(); const loop = () => { render(((performance.now() - st) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+  });
+});
+</script>
+</body>
+</html>
