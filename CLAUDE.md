@@ -109,6 +109,7 @@ Las notas técnicas que conviene recordar están en la sección "Detalles técni
 
 | Fecha | Cliente | Trabajo | Proyecto |
 |---|---|---|---|
+| 2026-12-18 | Belén Roo | Reel animado "Los motivos por los que ARCA te saca del monotributo" (portada + 4 motivos + consecuencias + cierre WhatsApp) | `proyectos/belen-motivos-exclusion` |
 | 2026-12-16 | Serendipia | Reel animado "Soul Reset · Sanación a distancia" (paleta aqua real, Playfair, piano+cuencos) | `proyectos/serendipia-soul-reset` |
 | 2026-12-16 | RF | Reel animado "¿Sentís una disminución en tu audición?" (audiometría, música apagada en el gancho) | `proyectos/rf-disminucion-audicion` |
 | 2026-12-16 | RF | Reel animado "Cosas que SÍ y que NO hacer con tus audífonos" (personaje audífono SVG) | `proyectos/rf-audifonos-si-no` |
