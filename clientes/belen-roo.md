@@ -15,3 +15,4 @@
 - Proyectos: `proyectos/belen-monotributo-gastos` (animado), plantillas `Belen.tsx` / `Belen2.tsx` (crudos).
 
 - 2026-12-18: pidieron rehacer "Motivos de exclusión" cambiando el **fondo rosa por celeste** (los acentos rosas de cajas y textos quedan). Versión en `proyectos/belen-motivos-celeste`. Si piden fondo celeste de nuevo, usar ese como base.
+- 2026-12-18: pidieron rehacer "Plan de pago antes de julio" con **fondo beige** (`#f7efe3→#e4d2b8`). Sobre beige: texto en tinta `#2a2433`, cajas `.bw` en tinta con letra blanca, línea de tiempo rosa. Base: `proyectos/belen-plan-de-pago-beige`.
