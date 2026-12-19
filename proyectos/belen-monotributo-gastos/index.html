@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Belén Roo — Te excluyen por lo que gastás</title>
+<style>
+@font-face { font-family: "MS"; font-weight: 500; src: url("fnt/montserrat-latin-500-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 600; src: url("fnt/montserrat-latin-600-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 700; src: url("fnt/montserrat-latin-700-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 800; src: url("fnt/montserrat-latin-800-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 900; src: url("fnt/montserrat-latin-900-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 800; font-style: italic; src: url("fnt/montserrat-latin-800-italic.woff2"); }
+
+:root { --pink: #ec5f9b; --pink2: #d9417f; --yellow: #ffd84d; --ink: #2a2433; --cel: #7fc1d3; --red: #ff4b55; --white: #fff; --green: #25d366; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+.stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; color: #fff;
+  font-family: "MS", "Noto Color Emoji", sans-serif; -webkit-font-smoothing: antialiased; }
+.bg { position: absolute; inset: 0; }
+#bgPink { background: radial-gradient(ellipse 80% 45% at 50% 20%, rgba(255,255,255,0.35), transparent 70%), linear-gradient(170deg, #f9b5d1 0%, #f082b3 45%, #e35d98 100%); }
+#bgCel { background: radial-gradient(ellipse 80% 45% at 50% 15%, rgba(255,255,255,0.4), transparent 70%), linear-gradient(170deg, #bfe3ee 0%, #8fcadb 50%, #66b0c6 100%); clip-path: inset(0 0 100% 0); }
+.grid { position: absolute; inset: 0; opacity: 0.18;
+  background-image: linear-gradient(rgba(255,255,255,.9) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.9) 2px, transparent 2px);
+  background-size: 90px 90px; }
+.flash { position: absolute; inset: 0; background: rgba(255,60,70,0.35); opacity: 0; }
+
+.el { position: absolute; opacity: 0; will-change: transform, opacity; }
+.t { font-weight: 900; letter-spacing: -0.015em; line-height: 1.06; text-shadow: 0 4px 20px rgba(120,30,70,0.18); }
+.ln { display: block; overflow: hidden; padding: 0.05em 0.1em 0.12em; margin: -0.05em -0.1em -0.12em; }
+.li { display: inline-block; white-space: nowrap; will-change: transform; }
+.box { display: inline-block; padding: 0.02em 0.22em 0.07em; border-radius: 0.18em; }
+.bp { background: var(--pink2); color: #fff; }
+.by { background: var(--yellow); color: var(--ink); text-shadow: none; }
+.bw { background: #fff; color: var(--ink); text-shadow: none; }
+.head { position: absolute; left: 70px; width: 940px; text-align: center; }
+.headBox { display: inline-block; background: #fff; color: var(--ink); font-weight: 900; font-size: 54px; line-height: 1.15; padding: 22px 38px 26px; border-radius: 28px;
+  box-shadow: 0 16px 40px rgba(80,20,50,0.2); text-shadow: none; }
+.headBox b { color: var(--pink2); }
+.cap { position: absolute; left: 80px; width: 920px; text-align: center; font-weight: 800; font-size: 46px; line-height: 1.25; }
+.capBox { display: inline; background: rgba(42,36,51,0.82); color: #fff; padding: 6px 18px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-shadow: none; }
+
+.card { position: absolute; background: #fff; color: var(--ink); border-radius: 30px; box-shadow: 0 20px 50px rgba(40,60,90,0.22); text-shadow: none; }
+.node { display: flex; align-items: center; gap: 18px; padding: 24px 30px; font-weight: 800; font-size: 38px; white-space: nowrap; }
+.node .em { font-size: 52px; }
+.arca { position: absolute; width: 230px; height: 230px; margin: -115px; border-radius: 50%; background: var(--ink); display: grid; place-items: center;
+  font-weight: 900; font-size: 54px; letter-spacing: 0.04em; color: #fff; box-shadow: 0 0 0 16px rgba(255,255,255,0.35), 0 24px 50px rgba(20,30,50,0.35); }
+svg.links { position: absolute; left: 0; top: 0; overflow: visible; }
+.links path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 16; }
+.pkt { position: absolute; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 16px rgba(255,216,77,0.9); }
+
+.barRow { position: absolute; left: 90px; width: 900px; }
+.barLbl { font-weight: 800; font-size: 40px; margin-bottom: 14px; display: flex; justify-content: space-between; }
+.barTrack { height: 86px; border-radius: 43px; background: rgba(255,255,255,0.35); overflow: hidden; position: relative; }
+.barFill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 43px; background: #fff; }
+.chip { position: absolute; background: #fff; color: var(--ink); font-weight: 800; font-size: 40px; padding: 16px 30px; border-radius: 40px; box-shadow: 0 14px 30px rgba(80,20,50,0.25); white-space: nowrap; text-shadow: none; }
+.alert { position: absolute; left: 90px; width: 900px; height: 150px; border-radius: 34px; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; gap: 22px;
+  font-weight: 900; font-size: 64px; letter-spacing: 0.02em; box-shadow: 0 20px 50px rgba(180,20,40,0.4); text-shadow: none; }
+
+.stat { position: absolute; width: 430px; height: 520px; text-align: center; padding-top: 40px; }
+.stat svg { width: 300px; height: 300px; }
+.stat .num { position: absolute; left: 0; right: 0; top: 150px; font-weight: 900; font-size: 92px; color: var(--ink); }
+.stat .lbl { font-weight: 800; font-size: 40px; margin-top: 30px; color: var(--ink); }
+.stat .lbl small { display: block; font-weight: 600; font-size: 30px; color: #5d5866; margin-top: 4px; }
+.note { position: absolute; left: 90px; width: 900px; text-align: center; font-weight: 700; font-size: 38px; line-height: 1.3; }
+
+.flow { position: absolute; left: 140px; width: 800px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.fcard { background: #fff; color: var(--ink); border-radius: 30px; padding: 26px 40px; font-weight: 900; font-size: 52px; box-shadow: 0 18px 44px rgba(80,20,50,0.22); text-align: center; text-shadow: none; }
+.fcard .tags { display: flex; gap: 16px; justify-content: center; margin-top: 16px; }
+.fcard .tags span { font-size: 36px; font-weight: 800; background: var(--yellow); padding: 8px 24px; border-radius: 30px; }
+.stamp { position: absolute; left: 90px; width: 900px; height: 150px; border: 8px solid #fff; border-radius: 26px; display: grid; place-items: center; white-space: nowrap;
+  font-weight: 900; font-size: 52px; letter-spacing: 0.02em; color: #fff; background: rgba(217,65,127,0.92); text-shadow: none; }
+.wa { position: absolute; display: flex; align-items: center; gap: 24px; background: var(--green); color: #fff; border-radius: 70px; height: 130px; padding: 0 50px 0 26px;
+  font-weight: 800; font-size: 42px; white-space: nowrap; box-shadow: 0 20px 44px rgba(10,120,60,0.35); text-shadow: none; }
+.wa .ic { width: 86px; height: 86px; border-radius: 50%; background: rgba(255,255,255,0.22); display: grid; place-items: center; }
+.wa svg { width: 54px; height: 54px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mark { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 800; letter-spacing: 0.3em; text-shadow: none; }
+.mark small { display: block; font-weight: 600; letter-spacing: 0.34em; margin-top: 8px; }
+.float { position: absolute; font-size: 92px; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bg" id="bgPink"></div>
+  <div class="bg" id="bgCel"></div>
+  <div class="grid"></div>
+  <div class="flash" id="flash"></div>
+  <div class="bg" id="L"></div>
+  <div class="mark" id="mark" style="top:1690px;font-size:30px;opacity:.9">BELEN ROO<small style="font-size:17px">ESTUDIO CONTABLE</small></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="i-wa"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9.2 8.4c.3-.4.7-.4.9 0l.8 1.7c.1.3 0 .5-.2.7l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.4-.3.7-.2l1.7.8c.4.2.4.6 0 .9-.6.6-1.5 1-2.4.7a7.6 7.6 0 0 1-5-5c-.3-.9.1-1.8.7-2.4z"/></g>
+</defs></svg>
+<script>
+const DURATION = 39;
+const $ = (s) => document.getElementById(s);
+const Lr = $("L");
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const P = (t, t0, d) => clamp((t - t0) / d);
+const outQuart = (p) => 1 - Math.pow(1 - p, 4);
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const inCubic = (p) => p * p * p;
+const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const outBack = (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+function add(html, style = {}, cls = "el") { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; Object.assign(d.style, style); Lr.appendChild(d); return d; }
+const Ln = (h) => `<span class="ln"><span class="li">${h}</span></span>`;
+function vis(el, t, t0, t1, o = {}) {
+  const { dy = 50, dur = 0.55, outDur = 0.35, outDy = -40, s0 = 1, rot = 0 } = o;
+  const a = o.back ? outBack(P(t, t0, dur), o.back) : outQuart(P(t, t0, dur)), b = inCubic(P(t, t1, outDur));
+  el.style.opacity = clamp(a) * (1 - b);
+  el.style.transform = `translateY(${(1 - a) * dy + b * outDy}px) scale(${lerp(s0, 1, a)}) rotate(${rot * (1 - a)}deg)`;
+}
+function lines(el, t, t0, t1, st = 0.1) {
+  el.style.opacity = t >= t0 - 0.01 && t < t1 + 0.6 ? 1 : 0;
+  el.querySelectorAll(".li").forEach((li, i) => {
+    const a = outQuart(P(t, t0 + i * st, 0.6)), b = inCubic(P(t, t1 + i * 0.03, 0.35));
+    li.style.transform = `translateY(${(1 - a) * 115 - b * 115}%)`;
+  });
+}
+const cap = (txt, top) => add(`<span class="capBox">${txt}</span>`, { top: top + "px" }, "el cap");
+const head = (html, top) => add(`<div class="headBox">${html}</div>`, { top: top + "px" }, "el head");
+
+/* scene times */
+const S = [0, 5.0, 11.6, 18.0, 24.4, 30.6, 33.6, 39];
+/* background: celeste scenes are 2, 4, 6 (index 1,3,5) */
+function bgAt(t) {
+  const cel = [[S[1], S[2]], [S[3], S[4]], [S[5], S[6]]];
+  let v = 0;
+  for (const [a, b] of cel) { const i = inOutCubic(P(t, a - 0.35, 0.5)), o = inOutCubic(P(t, b - 0.35, 0.5)); v = Math.max(v, i * (1 - o) > 0 ? (o > 0 ? -o : i) : 0); }
+  // v in [0,1]: wipe down while entering, wipe out from the top when leaving (negative)
+  return v;
+}
+
+/* ============ S1: hook ============ */
+const h1 = head(`Te excluyen por lo que gastás 👀`, 300);
+const s1a = add(`<div class="t" style="font-size:66px">${Ln("¿Sabías que te pueden")}${Ln("sacar del")}</div>`, { left: "90px", top: "660px" });
+const s1m = add(`<div class="t" style="font-size:100px"><span class="box bp">MONOTRIBUTO</span></div>`, { left: "84px", top: "818px" });
+const s1b = add(`<div class="t" style="font-size:66px">${Ln("no por lo que <span id=fact style='position:relative'>facturás…<i id=strike style='position:absolute;left:-4px;right:-8px;top:50%;height:12px;background:#ffd84d;border-radius:6px;transform-origin:0 50%;transform:scaleX(0)'></i></span>")}</div>`, { left: "90px", top: "1000px" });
+const s1c = add(`<div class="t" style="font-size:84px">${Ln("sino por lo")}${Ln('que <span class="box by">gastás?</span>')}</div>`, { left: "90px", top: "1110px" });
+const FL = ["💳", "🛍️", "💵", "🧾"].map((e, i) => add(e, { left: [700, 860, 560, 860][i] + "px", top: [1330, 1180, 1450, 1460][i] + "px" }, "float"));
+
+/* ============ S2: ARCA cruza ============ */
+const h2 = head(`ARCA cruza lo que <b>facturás</b><br>vs. lo que <b>gastás</b>`, 290);
+const A = [540, 1010];
+const nodes = [
+  { html: `<span class="em">🧾</span>Tus facturas`, x: 90, y: 600, ax: 300, ay: 690 },
+  { html: `<span class="em">💳</span>Tus consumos`, x: 560, y: 760, ax: 790, ay: 850 },
+  { html: `<span class="em">🏦</span>Tus movimientos<br>bancarios`, x: 120, y: 1230, ax: 330, ay: 1240 },
+].map((n) => ({ ...n, el: add(`<div class="card node">${n.html}</div>`, { left: n.x + "px", top: n.y + "px" }) }));
+const links = add(`<svg class="links" width="1080" height="1920">${nodes.map((n, i) => `<path id="lk${i}" d="M ${n.ax} ${n.ay} Q ${(n.ax + A[0]) / 2 + (i === 1 ? 40 : -40)} ${(n.ay + A[1]) / 2} ${A[0]} ${A[1]}"/>`).join("")}</svg>`, { left: 0, top: 0, width: "1080px", height: "1920px" });
+const pk = [0, 1, 2, 3, 4, 5].map(() => add("", {}, "pkt"));
+const arca = add(`<div class="arca" style="left:0;top:0">ARCA</div>`, { left: A[0] + "px", top: A[1] + "px" });
+const lens = add(`🔍`, { left: "610px", top: "1060px", fontSize: "110px" }, "float");
+const c2 = cap("Hoy ARCA cruza tus facturas con tus consumos y tus movimientos bancarios.", 1470);
+
+/* ============ S3: gastás más de lo que declarás ============ */
+const h3 = add(`<div class="t" style="font-size:72px;text-align:center;width:940px">${Ln("Si gastás mucho más")}${Ln('de lo que <span class="box bw">declarás</span>…')}</div>`, { left: "70px", top: "300px" });
+const bar1 = add(`<div class="barLbl"><span>Lo que declarás</span></div><div class="barTrack"><div class="barFill" id="f1"></div></div>`, { top: "700px" }, "el barRow");
+const bar2 = add(`<div class="barLbl"><span>Lo que gastás</span><span id="pct2"></span></div><div class="barTrack"><div class="barFill" id="f2"></div></div>`, { top: "880px" }, "el barRow");
+const chips3 = ["💳 tarjeta", "🛍️ compras", "💵 dólares"].map((c, i) => add(c, { left: [90, 400, 700][i] + "px", top: "1090px" }, "el chip"));
+const s3b = add(`<div class="t" style="font-size:60px;text-align:center;width:940px">${Ln("…y no lo podés justificar")}</div>`, { left: "70px", top: "1240px" });
+const alertB = add(`<span>🚨</span>SALTA UNA ALERTA`, { top: "1370px" }, "el alert");
+
+/* ============ S4: el límite ============ */
+const h4 = add(`<div class="t" style="font-size:70px;text-align:center;width:940px">${Ln('<span class="box by">Ojo con este límite 📌</span>')}</div>`, { left: "70px", top: "290px" });
+const s4a = add(`<div style="font-weight:800;font-size:44px;text-align:center;width:900px;line-height:1.25">Tus compras y gastos de la actividad<br>no deberían superar el…</div>`, { left: "90px", top: "430px" });
+const ring = (id) => `<svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="120" fill="none" stroke="#eee7ef" stroke-width="30"/><circle id="${id}" cx="150" cy="150" r="120" fill="none" stroke="#ec5f9b" stroke-width="30" stroke-linecap="round" transform="rotate(-90 150 150)" pathLength="100" stroke-dasharray="0 100"/></svg>`;
+const st1 = add(`<div class="card stat" style="left:0;top:0">${ring("r1")}<div class="num" id="n1">0%</div><div class="lbl">Venta de bienes<small>de lo que vendés</small></div></div>`, { left: "90px", top: "610px", width: "430px", height: "560px" });
+const st2 = add(`<div class="card stat" style="left:0;top:0">${ring("r2")}<div class="num" id="n2">0%</div><div class="lbl">Servicios<small>de lo que prestás</small></div></div>`, { left: "560px", top: "610px", width: "430px", height: "560px" });
+st1.querySelector(".lbl small").textContent = "si vendés productos"; st2.querySelector(".lbl small").textContent = "si prestás servicios";
+const note4 = add(`…del tope de ingresos de la <span class="box by" style="font-weight:900">categoría K</span>, la más alta del monotributo.`, { top: "1240px" }, "el note");
+
+/* ============ S5: el riesgo ============ */
+const h5 = head(`Exclusión → Régimen General<br>+ 3 años afuera`, 330); h5.querySelector(".headBox").style.fontSize = "48px";
+const s5a = add(`<div class="t" style="font-size:96px;text-align:center;width:940px">${Ln("¿El riesgo? ⚠️")}</div>`, { left: "70px", top: "520px" });
+const f1 = add(`<div class="fcard" style="font-size:46px">Te recategorizan<br>o te <span style="color:#d9417f">excluyen</span></div>`, { left: "0", top: "690px", width: "1080px", display: "flex", justifyContent: "center" });
+const arrow = add(`<div style="font-size:90px;font-weight:900;text-align:center;width:1080px">↓</div>`, { left: "0", top: "880px" });
+const f2 = add(`<div class="fcard">Régimen General<div class="tags"><span>IVA</span><span>Ganancias</span></div></div>`, { left: "0", top: "1000px", width: "1080px", display: "flex", justifyContent: "center" });
+const stamp = add(`🔒 3 AÑOS SIN PODER VOLVER`, { top: "1280px" }, "el stamp");
+
+/* ============ S6: buena noticia ============ */
+const s6 = add(`<div class="t" style="font-size:66px;text-align:center;width:940px">${Ln("La buena noticia:")}</div>`, { left: "70px", top: "560px" });
+const s6b = add(`<div class="t" style="font-size:120px;text-align:center;width:940px">${Ln('<span class="box bw">se previene ✅</span>')}</div>`, { left: "70px", top: "690px" });
+const s6c = add(`<div class="t" style="font-size:62px;text-align:center;width:940px">${Ln("mirando tus números")}${Ln("a tiempo.")}</div>`, { left: "70px", top: "920px" });
+
+/* ============ S7: cierre ============ */
+const s7a = add(`<div class="t" style="font-size:56px;text-align:center;width:940px">${Ln("Si sentís que tus gastos")}${Ln("no cierran con tu categoría…")}</div>`, { left: "70px", top: "380px" });
+const s7b = add(`<div class="headBox" style="font-size:76px;padding:34px 44px 40px;line-height:1.1">¿Tus gastos<br>cierran con tu<br><b>categoría?</b> 📲</div>`, { left: "70px", top: "600px", width: "940px", textAlign: "center" });
+const s7c = add(`<div class="t" style="font-size:52px;text-align:center;width:940px">${Ln("Escribime antes de que")}${Ln('lo note <span class="box by">ARCA</span>')}</div>`, { left: "70px", top: "1110px" });
+const wa = add(`<div class="wa" style="left:0;top:0"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></span>Escribime por WhatsApp</div>`, { left: "0", top: "1310px" });
+
+/* ============ render ============ */
+function render(t) {
+  // backgrounds: celeste wipes down over pink, then wipes away upward
+  const cel = [[S[1], S[2]], [S[3], S[4]], [S[5], S[6]]];
+  let clip = "inset(0 0 100% 0)";
+  for (const [a, b] of cel) {
+    if (t >= a - 0.4 && t < b + 0.2) {
+      const i = inOutCubic(P(t, a - 0.4, 0.5)), o = inOutCubic(P(t, b - 0.35, 0.5));
+      clip = `inset(${(o * 100).toFixed(2)}% 0 ${((1 - i) * 100).toFixed(2)}% 0)`;
+    }
+  }
+  $("bgCel").style.clipPath = clip;
+  $("mark").style.opacity = t < S[6] ? 0.85 : 0.85 + 0.15 * P(t, S[6], 0.5);
+
+  /* S1 */
+  vis(h1, t, 0.3, S[1] - 0.35, { dy: -60, back: 2 });
+  lines(s1a, t, 0.15, S[1] - 0.4);
+  vis(s1m, t, 0.55, S[1] - 0.38, { dy: 0, s0: 0.3, rot: -8, back: 1.8 });
+  s1m.style.transform += " rotate(-3deg)";
+  lines(s1b, t, 1.35, S[1] - 0.36);
+  $("strike").style.transform = `scaleX(${inOutCubic(P(t, 2.05, 0.35))})`;
+  lines(s1c, t, 2.25, S[1] - 0.34);
+  FL.forEach((f, i) => { vis(f, t, 0.9 + i * 0.35, S[1] - 0.4, { dy: 80, s0: 0.3, back: 2 }); f.style.transform += ` translateY(${Math.sin(t * 2 + i) * 14}px) rotate(${Math.sin(t * 1.4 + i * 2) * 10}deg)`; f.style.opacity = parseFloat(f.style.opacity) * 0.9; });
+
+  /* S2 */
+  const t2 = S[1];
+  vis(h2, t, t2 + 0.1, S[2] - 0.4, { dy: -50, back: 1.6 });
+  nodes.forEach((n, i) => vis(n.el, t, t2 + 0.6 + i * 0.3, S[2] - 0.4, { dy: 40, s0: 0.7, back: 1.8 }));
+  vis(arca, t, t2 + 0.35, S[2] - 0.4, { dy: 0, s0: 0.2, back: 2 });
+  arca.style.transform += ` scale(${1 + 0.06 * Math.sin(Math.max(0, t - t2 - 2) * 5)})`;
+  links.style.opacity = P(t, t2 + 1.4, 0.4) * (1 - P(t, S[2] - 0.4, 0.3));
+  nodes.forEach((n, i) => { $("lk" + i).style.strokeDashoffset = -t * 40; });
+  pk.forEach((p, j) => {
+    const i = j % 3, path = $("lk" + i), L = path.getTotalLength();
+    const ph = ((t - t2 - 1.6) * 0.55 + (j > 2 ? 0.5 : 0)) % 1;
+    const pt = path.getPointAtLength(L * (ph < 0 ? 0 : ph));
+    p.style.left = pt.x + "px"; p.style.top = pt.y + "px";
+    p.style.opacity = t > t2 + 1.6 && t < S[2] - 0.4 ? Math.sin(Math.PI * clamp(ph)) : 0;
+  });
+  vis(lens, t, t2 + 3.6, S[2] - 0.4, { dy: 30, s0: 0.4, back: 2 });
+  lens.style.transform += ` translate(${Math.sin(t * 3) * 30}px, ${Math.cos(t * 2.4) * 18}px)`;
+  vis(c2, t, t2 + 1.2, S[2] - 0.4, { dy: 30 });
+
+  /* S3 */
+  const t3 = S[2];
+  lines(h3, t, t3 + 0.1, S[3] - 0.4);
+  vis(bar1, t, t3 + 0.6, S[3] - 0.4, { dy: 30 });
+  vis(bar2, t, t3 + 0.8, S[3] - 0.4, { dy: 30 });
+  $("f1").style.width = 45 * outCubic(P(t, t3 + 0.9, 0.7)) + "%";
+  const steps = [t3 + 1.7, t3 + 2.4, t3 + 3.1];
+  let g = 14 * outCubic(P(t, t3 + 1.0, 0.6));
+  steps.forEach((s, i) => (g += 27 * outBack(P(t, s + 0.25, 0.45), 1.4)));
+  $("f2").style.width = Math.min(100, g) + "%";
+  $("f2").style.background = g > 47 ? `rgb(255,${Math.round(lerp(255, 75, clamp((g - 47) / 30)))},${Math.round(lerp(255, 85, clamp((g - 47) / 30)))})` : "#fff";
+  $("pct2").textContent = g > 50 ? "⚠️" : "";
+  chips3.forEach((c, i) => {
+    vis(c, t, steps[i], S[3] - 0.4, { dy: 60, s0: 0.5, back: 2 });
+    const k = inCubic(P(t, steps[i] + 0.45, 0.35));          // fly into the bar
+    c.style.transform += ` translate(${k * (lerp(0, 380 - [90, 400, 700][i], 1) * 0.6)}px, ${-k * 160}px) scale(${1 - 0.5 * k})`;
+    c.style.opacity = parseFloat(c.style.opacity) * (1 - k);
+  });
+  lines(s3b, t, t3 + 3.9, S[3] - 0.4);
+  vis(alertB, t, t3 + 4.5, S[3] - 0.4, { dy: 0, s0: 0.5, back: 2.2 });
+  const sh = t > t3 + 4.6 && t < t3 + 5.5 ? Math.sin(t * 60) * 10 * (1 - P(t, t3 + 4.6, 0.9)) : 0;
+  alertB.style.transform += ` translateX(${sh}px)`;
+  $("flash").style.opacity = t > t3 + 4.5 && t < S[3] - 0.3 ? 0.5 * Math.max(0, Math.sin((t - t3 - 4.5) * 7)) : 0;
+
+  /* S4 */
+  const t4 = S[3];
+  lines(h4, t, t4 + 0.1, S[4] - 0.4);
+  vis(s4a, t, t4 + 0.5, S[4] - 0.4, { dy: 24 });
+  vis(st1, t, t4 + 1.0, S[4] - 0.4, { dy: 60, s0: 0.85, back: 1.5 });
+  vis(st2, t, t4 + 1.25, S[4] - 0.4, { dy: 60, s0: 0.85, back: 1.5 });
+  const c1 = 80 * inOutCubic(P(t, t4 + 1.4, 1.2)), cc2 = 40 * inOutCubic(P(t, t4 + 1.65, 1.0));
+  $("r1").setAttribute("stroke-dasharray", `${c1} 100`); $("n1").textContent = Math.round(c1) + "%";
+  $("r2").setAttribute("stroke-dasharray", `${cc2} 100`); $("n2").textContent = Math.round(cc2) + "%";
+  vis(note4, t, t4 + 2.9, S[4] - 0.4, { dy: 24 });
+
+  /* S5 */
+  const t5 = S[4];
+  vis(h5, t, t5 + 3.6, S[5] - 0.4, { dy: -60, back: 2 });
+  lines(s5a, t, t5 + 0.1, t5 + 3.3);
+  vis(f1, t, t5 + 0.7, S[5] - 0.4, { dy: 50, s0: 0.8, back: 1.6 });
+  vis(arrow, t, t5 + 1.5, S[5] - 0.4, { dy: -30 });
+  vis(f2, t, t5 + 1.9, S[5] - 0.4, { dy: 50, s0: 0.8, back: 1.6 });
+  f2.querySelectorAll(".tags span").forEach((s, i) => { const a = outBack(P(t, t5 + 2.4 + i * 0.2, 0.4), 2); s.style.display = "inline-block"; s.style.transform = `scale(${a})`; });
+  const sp = P(t, t5 + 2.9, 0.3);
+  stamp.style.opacity = sp > 0 ? 1 - P(t, S[5] - 0.4, 0.3) : 0;
+  stamp.style.transform = `scale(${lerp(1.8, 1, inCubic(sp))}) rotate(${lerp(-10, -3, sp)}deg)`;
+
+  /* S6 */
+  const t6 = S[5];
+  lines(s6, t, t6 + 0.1, S[6] - 0.35);
+  lines(s6b, t, t6 + 0.4, S[6] - 0.35);
+  lines(s6c, t, t6 + 1.0, S[6] - 0.35);
+
+  /* S7 */
+  const t7 = S[6];
+  lines(s7a, t, t7 + 0.1, 99);
+  vis(s7b, t, t7 + 0.9, 99, { dy: 60, s0: 0.85, back: 1.7 });
+  lines(s7c, t, t7 + 2.0, 99);
+  vis(wa, t, t7 + 2.7, 99, { dy: 40, s0: 0.8, back: 2 });
+  wa.style.transform += ` scale(${1 + 0.035 * Math.max(0, Math.sin((t - t7 - 3.2) * 5))})`;
+}
+
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920, 1); $("stage").style.transform = s < 1 ? `scale(${s})` : ""; }
+window.addEventListener("load", () => {
+  document.fonts.ready.then(() => {
+    const w = wa.querySelector(".wa").offsetWidth; wa.style.left = (540 - w / 2) + "px";
+    window.tl = { seek: render, duration: DURATION };
+    render(0); fit(); addEventListener("resize", fit);
+    const q = new URLSearchParams(location.search);
+    if (!q.has("render")) { const st = performance.now(); const loop = () => { render(((performance.now() - st) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+  });
+});
+</script>
+</body>
+</html>

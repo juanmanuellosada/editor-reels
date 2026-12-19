@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Serendipia — Soul Reset · Sanación a distancia</title>
+<style>
+@font-face { font-family: "Cormorant"; font-weight: 500; src: url("fnt/cormorant-garamond-latin-500-normal.woff2"); }
+@font-face { font-family: "Cormorant"; font-weight: 600; src: url("fnt/cormorant-garamond-latin-600-normal.woff2"); }
+@font-face { font-family: "Cormorant"; font-weight: 700; src: url("fnt/cormorant-garamond-latin-700-normal.woff2"); }
+@font-face { font-family: "Cormorant"; font-weight: 600; font-style: italic; src: url("fnt/cormorant-garamond-latin-600-italic.woff2"); }
+@font-face { font-family: "Cormorant"; font-weight: 700; font-style: italic; src: url("fnt/cormorant-garamond-latin-700-italic.woff2"); }
+@font-face { font-family: "Playfair"; font-weight: 600; src: url("fnt/playfair-display-latin-600-normal.woff2"); }
+@font-face { font-family: "Playfair"; font-weight: 700; src: url("fnt/playfair-display-latin-700-normal.woff2"); }
+@font-face { font-family: "Playfair"; font-weight: 600; font-style: italic; src: url("fnt/playfair-display-latin-600-italic.woff2"); }
+@font-face { font-family: "Playfair"; font-weight: 700; font-style: italic; src: url("fnt/playfair-display-latin-700-italic.woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 400; src: url("fnt/montserrat-latin-400-normal.woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; src: url("fnt/montserrat-latin-500-normal.woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url("fnt/montserrat-latin-600-normal.woff2"); }
+
+:root { --teal: #2b6a74; --teal2: #4fa0a8; --sage: #86c3c6; --cream: #f6f1ea; --paper: #efe5d6; --terra: #dff3f2; --white: #fffdf9; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+.stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; font-family: "Montserrat", sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; text-shadow: 0 2px 22px rgba(18,70,80,0.24); }
+.layer { position: absolute; inset: 0; }
+#bgSage { background:
+  radial-gradient(ellipse 60% 40% at 30% 18%, rgba(255,255,255,0.28), transparent 70%),
+  radial-gradient(ellipse 70% 45% at 85% 92%, rgba(255,255,255,0.18), transparent 70%),
+  linear-gradient(172deg, #b0dadb 0%, #80c0c4 48%, #57a2aa 100%); }
+#bgCream { background:
+  radial-gradient(ellipse 70% 50% at 50% 30%, #fbf8f2 0%, transparent 70%),
+  linear-gradient(180deg, #f7f2ea 0%, #f1e9dd 100%); clip-path: circle(0px at 50% 55%); }
+.grain { position: absolute; inset: 0; opacity: 0.08; mix-blend-mode: overlay; }
+.mote { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: rgba(255,253,248,0.7); filter: blur(1px); }
+#orb { position: absolute; left: 540px; top: 640px; width: 520px; height: 520px; margin: -260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,250,240,0.85) 0%, rgba(255,240,220,0.35) 22%, rgba(255,255,255,0) 62%); opacity: 0; }
+
+.el { position: absolute; opacity: 0; will-change: transform, opacity; }
+.serif { font-family: "Playfair", serif; font-weight: 700; letter-spacing: -0.005em; line-height: 1.06; }
+.it { font-style: italic; font-weight: 700; }
+.uw { padding-bottom: 0.06em; background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 0.2em;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M3 13 C60 5 120 18 197 8' fill='none' stroke='%23e9f7f6' stroke-width='5' stroke-linecap='round'/></svg>"); }
+.uw.dk { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M3 13 C60 5 120 18 197 8' fill='none' stroke='%234fa0a8' stroke-width='5' stroke-linecap='round'/></svg>"); }
+.ln { display: block; overflow: hidden; padding: 0.06em 0.12em 0.14em 0; margin: -0.06em 0 -0.14em; }
+.li { display: inline-block; white-space: nowrap; will-change: transform; }
+.terra { color: var(--terra); }
+.eyebrow { font-family: "Montserrat"; font-weight: 600; font-size: 25px; letter-spacing: 0.26em; text-transform: uppercase; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
+.eyebrow i { display: block; width: 70px; height: 2px; background: currentColor; opacity: 0.8; }
+.ul { position: absolute; overflow: visible; }
+.ul path { fill: none; stroke: var(--terra); stroke-width: 7; stroke-linecap: round; }
+.dark { color: var(--teal); text-shadow: none; }
+.card, .paper, .wa, .pill, .btnCta, .steps { text-shadow: none; }
+
+/* audio pill */
+.pill { position: absolute; height: 124px; border-radius: 70px; background: var(--white); box-shadow: 0 22px 50px rgba(18,70,80,0.22); display: flex; align-items: center; padding: 0 22px; gap: 22px; }
+.pill .btn { width: 82px; height: 82px; flex: none; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
+.pill .btn svg { width: 34px; height: 34px; fill: var(--white); }
+.pill .wave { flex: 1; height: 70px; display: flex; align-items: center; gap: 5px; position: relative; }
+.pill .wave b { display: block; flex: 1; border-radius: 4px; background: #bfe0e1; }
+.pill .wave b.on { background: var(--teal); }
+.pill .badge { width: 82px; height: 82px; flex: none; border-radius: 50%; border: 2.5px solid var(--teal2); display: grid; place-items: center; background: #e9f6f6; font: 600 28px "Montserrat"; color: var(--teal); letter-spacing: 0.02em; }
+.pill .badge svg { width: 46px; height: 46px; fill: none; stroke: var(--teal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* steps */
+.steps { position: absolute; left: 0; width: 1080px; top: 360px; height: 90px; }
+.steps .line { position: absolute; top: 44px; height: 3px; background: #cfe6e7; }
+.steps .line i { position: absolute; inset: 0; background: var(--teal2); transform-origin: 0 50%; transform: scaleX(0); }
+.steps .c { position: absolute; top: 4px; width: 84px; height: 84px; margin-left: -42px; border-radius: 50%; border: 3px solid #b9dadc; background: var(--cream);
+  display: grid; place-items: center; font: 600 34px "Montserrat"; color: #7fb3b8; }
+.steps .c.act { background: var(--teal); border-color: var(--teal); color: var(--white); box-shadow: 0 0 0 10px rgba(79,160,168,0.2); }
+.steps .c.done { background: var(--teal2); border-color: var(--teal2); color: var(--white); }
+.steps .c svg { width: 40px; height: 40px; fill: none; stroke: var(--white); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.card { position: absolute; background: var(--white); border-radius: 40px; box-shadow: 0 30px 70px rgba(30,90,100,0.16); }
+.chat-h { display: flex; align-items: center; gap: 20px; padding: 34px 38px 0; font: 600 34px "Montserrat"; color: var(--teal); }
+.av { width: 70px; height: 70px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; flex: none; color: var(--white); font: 600 26px "Montserrat"; }
+.av svg { width: 42px; height: 42px; fill: none; stroke: var(--white); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bubble { position: absolute; right: 38px; top: 140px; background: var(--teal); color: var(--white); font: 500 34px "Montserrat"; padding: 20px 32px; border-radius: 30px 30px 8px 30px; white-space: nowrap; }
+.chips { position: absolute; right: 38px; top: 245px; width: 760px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.chip { font: 500 29px "Montserrat"; color: var(--teal); background: #e6f4f4; border: 2px solid #bfe0e1; border-radius: 30px; padding: 10px 24px; }
+.inp { position: absolute; left: 38px; right: 38px; bottom: 34px; height: 86px; border-radius: 44px; background: #f2f0ea; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; }
+.inp .send { width: 66px; height: 66px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
+.inp .send svg { width: 32px; height: 32px; fill: var(--white); }
+.inp .caret { position: absolute; left: 34px; top: 26px; width: 3px; height: 36px; background: var(--teal2); }
+
+.paper { position: absolute; border-radius: 18px; background: linear-gradient(170deg, #f3ead9, #e8dcc6); box-shadow: 0 30px 60px rgba(80,60,30,0.16); }
+.paper::after { content: ""; position: absolute; inset: 22px; border: 2px solid rgba(120,95,60,0.22); border-radius: 10px; }
+.paper svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.hand { fill: none; stroke: #4d5f5c; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.wa { position: absolute; display: flex; align-items: center; gap: 26px; padding: 26px 34px; border-radius: 34px; background: var(--white); box-shadow: 0 26px 60px rgba(30,90,100,0.16); }
+.wa .nm { font: 600 34px "Montserrat"; color: var(--teal); white-space: nowrap; }
+.wa .nm span { color: #3aa17e; font-weight: 500; }
+.wa .mini { display: flex; gap: 5px; align-items: center; height: 40px; margin-top: 12px; }
+.wa .mini b { width: 7px; border-radius: 3px; background: #9fd0d3; }
+
+.icons { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; gap: 120px; }
+.icons svg { width: 92px; height: 92px; fill: none; stroke: var(--white); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dots { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; gap: 22px; }
+.dots i { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--white); }
+.dots i.on { background: var(--white); }
+
+.btnCta { position: absolute; display: flex; align-items: center; gap: 26px; height: 120px; padding: 0 18px 0 54px; border-radius: 70px; background: var(--white); color: var(--teal); font: 600 42px "Montserrat"; white-space: nowrap; box-shadow: 0 22px 50px rgba(18,70,80,0.25); }
+.btnCta .arr { width: 84px; height: 84px; border-radius: 50%; background: var(--teal2); display: grid; place-items: center; }
+.btnCta .arr svg { width: 40px; height: 40px; fill: none; stroke: var(--white); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ring { position: absolute; border-radius: 80px; border: 3px solid rgba(255,253,248,0.8); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="layer" id="bgSage"></div>
+  <div class="layer" id="motes"></div>
+  <div id="orb"></div>
+  <div class="layer" id="bgCream"></div>
+  <svg class="grain" width="1080" height="1920"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0"/></filter><rect width="1080" height="1920" filter="url(#nz)"/></svg>
+  <div class="layer" id="scenes"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="i-sprout"><path d="M12 21V11"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5z"/><path d="M12 11C12 7.5 9.4 5.2 5.5 5.2 5.5 8.7 8.1 11 12 11z"/><path d="M8 21h8"/></g>
+    <g id="i-play"><path d="M8 5.5v13l10.5-6.5z"/></g>
+    <g id="i-pause"><rect x="6.5" y="5.5" width="4" height="13" rx="1.2"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.2"/></g>
+    <g id="i-send"><path d="M4 12l16-7.5-5 16-3.2-6.3z"/></g>
+    <g id="i-check"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></g>
+    <g id="i-bus"><rect x="4.5" y="3.5" width="15" height="14" rx="3"/><path d="M4.5 11h15M8 17.5v2.5M16 17.5v2.5M8.2 14.4h.01M15.8 14.4h.01M8 6.5h8"/></g>
+    <g id="i-moon"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></g>
+    <g id="i-head"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.6"/><rect x="16.5" y="14" width="4" height="6" rx="1.6"/></g>
+    <g id="i-arrow"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+  </defs>
+</svg>
+
+<script>
+const DURATION = 29.5;
+const $ = (s) => document.getElementById(s);
+const scenes = $("scenes");
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const P = (t, t0, d) => clamp((t - t0) / d);
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const inCubic = (p) => p * p * p;
+const outQuart = (p) => 1 - Math.pow(1 - p, 4);
+const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const outBack = (p, s = 1.6) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const icon = (id, extra = "") => `<svg viewBox="0 0 24 24" ${extra}><use href="#${id}"/></svg>`;
+
+function add(html, style = {}, cls = "el") {
+  const d = document.createElement("div"); d.className = cls; d.innerHTML = html;
+  Object.assign(d.style, style); scenes.appendChild(d); return d;
+}
+const L = (txt, cls = "") => `<span class="ln"><span class="li ${cls}">${txt}</span></span>`;
+
+/* generic entrance/exit for a block */
+function vis(el, t, t0, t1, o = {}) {
+  const { dy = 40, dur = 0.7, outDur = 0.45, outDy = -40, s0 = 1 } = o;
+  const a = outQuart(P(t, t0, dur)), b = inCubic(P(t, t1, outDur));
+  el.style.opacity = a * (1 - b);
+  el.style.transform = `translateY(${(1 - a) * dy + b * outDy}px) scale(${lerp(s0, 1, a)})`;
+}
+/* line-by-line mask reveal (inner .li slide up), exit slides up */
+function lines(el, t, t0, t1, stagger = 0.13) {
+  el.style.opacity = t >= t0 - 0.01 && t < t1 + 0.6 ? 1 : 0;
+  el.querySelectorAll(".li").forEach((li, i) => {
+    const a = outQuart(P(t, t0 + i * stagger, 0.8)), b = inCubic(P(t, t1 + i * 0.04, 0.45));
+    li.style.transform = `translateY(${(1 - a) * 115 - b * 115}%)`;
+  });
+}
+/* hand-drawn underline */
+function uwRef(el) { const sp = el.querySelector(".uw"); return { uw: sp, style: {}, parentNode: { style: {} } }; }
+function underline(parentEl, x, y, w) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("class", "ul"); s.setAttribute("width", w + 20); s.setAttribute("height", 30);
+  s.style.left = x + "px"; s.style.top = y + "px";
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("d", `M6 18 C ${w * 0.3} 8, ${w * 0.65} 22, ${w + 10} 10`);
+  p.setAttribute("pathLength", 1); p.style.strokeDasharray = 1; p.style.strokeDashoffset = 1;
+  s.appendChild(p); parentEl.appendChild(s); return p;
+}
+const draw = (p, t, t0, d = 0.5) => { const k = inOutCubic(P(t, t0, d)); if (p.uw) p.uw.style.backgroundSize = `${(k * 100).toFixed(1)}% 0.2em`; else p.style.strokeDashoffset = 1 - k; };
+
+/* ---------- audio pill ---------- */
+function makePill(x, y, w) {
+  const el = add(`<div class="pill" style="left:0;top:0;width:${w}px"><div class="btn">${icon("i-play")}</div><div class="wave"></div><div class="badge">CS</div></div>`, { left: x + "px", top: y + "px", width: w + "px", height: "124px" });
+  const wave = el.querySelector(".wave"); const n = Math.round((w - 260) / 14);
+  const bars = [...Array(n)].map(() => { const b = document.createElement("b"); wave.appendChild(b); return b; });
+  return { el, bars, use: el.querySelector(".btn use") };
+}
+function updPill(p, t, playFrom, rate = 0.07) {
+  const playing = t >= playFrom;
+  p.use.setAttribute("href", playing ? "#i-pause" : "#i-play");
+  const prog = playing ? ((t - playFrom) * rate) % 1 : 0;
+  p.bars.forEach((b, i) => {
+    const env = 0.28 + 0.72 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37 + 0.5));
+    const live = playing ? 0.45 + 0.55 * Math.abs(Math.sin(i * 1.7 + t * 7.3) * Math.sin(i * 0.63 + t * 3.1)) : 1;
+    b.style.height = Math.max(8, 66 * env * live) + "px";
+    b.className = i / p.bars.length < prog ? "on" : "";
+  });
+}
+
+/* ---------- ambient motes ---------- */
+const MOTES = [...Array(26)].map((_, i) => {
+  const m = document.createElement("i"); m.className = "mote"; $("motes").appendChild(m);
+  const r = (k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+  return { m, x: r(1) * 1080, y: r(2) * 1920, s: 0.4 + r(3) * 1.2, sp: 12 + r(4) * 30, ph: r(5) * 6.28 };
+});
+
+/* ================= SCENE 1: Tu nombre + tus preguntas = audio ================= */
+const s1a = add(`<div class="serif" style="font-size:118px">${L("Tu nombre")}</div>`, { left: "110px", top: "670px" });
+const s1b = add(`<div class="serif" style="font-size:98px">${L('<span class="terra">+</span> <span class="it">tus preguntas</span>')}</div>`, { left: "110px", top: "822px" });
+const s1eq = add(`<div class="serif terra" style="font-size:130px">=</div>`, { left: "112px", top: "978px" });
+const pill1 = makePill(210, 995, 760);
+const s1c = add(`<div class="serif" style="font-size:88px">${L("Un audio hecho")}${L('solo para <span class="it uw">vos.</span>')}</div>`, { left: "110px", top: "1220px" });
+const ul1 = uwRef(s1c);
+
+/* ================= SCENE 2: title ================= */
+const s2e = add(`<div class="eyebrow">Sanación a distancia <i></i></div>`, { left: "110px", top: "740px" });
+const s2t = add(`<div class="serif" style="font-size:176px;line-height:1.02">${L('<span class="uw">Soul Reset</span>')}</div>`, { left: "104px", top: "810px" });
+const ul2 = uwRef(s2t);
+const s2s = add(`<div style="font: 500 40px Montserrat">Sin horarios ni conexión en vivo.</div>`, { left: "110px", top: "1060px" });
+const pill2 = makePill(110, 1170, 760);
+
+/* ================= SCENE 3: three steps (cream) ================= */
+const steps = add(`<div class="steps">
+  <div class="line" style="left:400px;width:140px"><i></i></div><div class="line" style="left:540px;width:140px"><i></i></div>
+  <div class="c" style="left:400px">1</div><div class="c" style="left:540px">2</div><div class="c" style="left:680px">3</div></div>`, { left: "0", top: "0", width: "1080px" });
+const stepC = steps.querySelectorAll(".c"), stepL = steps.querySelectorAll(".line i");
+const s3h = [
+  add(`<div class="serif dark" style="font-size:108px">${L("Reservás")}${L('<span class="it uw dk" style="color:#4fa0a8">tu sesión</span>')}</div>`, { left: "110px", top: "530px" }),
+  add(`<div class="serif dark" style="font-size:108px">${L("Cata realiza")}${L('<span class="it uw dk" style="color:#4fa0a8">tu sanación</span>')}</div>`, { left: "110px", top: "530px" }),
+  add(`<div class="serif dark" style="font-size:108px">${L("Recibís")}${L('<span class="it uw dk" style="color:#4fa0a8">tu audio</span>')}</div>`, { left: "110px", top: "530px" }),
+];
+const s3sub = [null,
+  add(`<div class="serif it" style="font-size:48px;color:#4fa0a8">a distancia</div>`, { left: "116px", top: "800px" }),
+  add(`<div class="serif it" style="font-size:48px;color:#4fa0a8">por WhatsApp</div>`, { left: "116px", top: "800px" })];
+const ul3 = s3h.map(uwRef);
+// 3a chat card
+const chat = add(`<div class="card" style="left:0;top:0;width:860px;height:500px">
+  <div class="chat-h"><div class="av">CS</div>Soul Reset · Sanación a distancia</div>
+  <div class="bubble"><span id="typed"></span></div>
+  <div class="chips"><span class="chip">fecha de nacimiento</span><span class="chip">foto actual</span><span class="chip">tus intenciones</span></div>
+  <div class="inp"><span class="caret" id="caret"></span><span class="send">${icon("i-send")}</span></div></div>`, { left: "110px", top: "910px", width: "860px", height: "500px" });
+const chips = chat.querySelectorAll(".chip");
+// 3b energy card (healing at a distance)
+const paper = add(`<div class="card" style="left:0;top:0;width:860px;height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%, #ffffff 0%, #eef8f8 55%, #dcefef 100%)"><svg width="860" height="560" id="en"></svg></div>`, { left: "110px", top: "910px", width: "860px", height: "560px" });
+const ENR = [], ENP = [];
+(function buildEnergy() {
+  const sv = paper.querySelector("#en"); const NSs = "http://www.w3.org/2000/svg";
+  sv.innerHTML = `<defs><radialGradient id="orbG"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#bfe6e8"/><stop offset="1" stop-color="#4fa0a8"/></radialGradient>
+    <radialGradient id="glowG"><stop offset="0" stop-color="#8fd0d4" stop-opacity="0.55"/><stop offset="1" stop-color="#8fd0d4" stop-opacity="0"/></radialGradient></defs>
+    <circle id="glow" cx="430" cy="280" r="230" fill="url(#glowG)"/>`;
+  for (let k = 0; k < 4; k++) { const c = document.createElementNS(NSs, "circle"); c.setAttribute("cx", 430); c.setAttribute("cy", 280); c.setAttribute("fill", "none"); c.setAttribute("stroke", "#4fa0a8"); c.setAttribute("stroke-width", 3); sv.appendChild(c); ENR.push(c); }
+  const orb = document.createElementNS(NSs, "circle"); orb.setAttribute("id", "orb2"); orb.setAttribute("cx", 430); orb.setAttribute("cy", 280); orb.setAttribute("r", 70); orb.setAttribute("fill", "url(#orbG)"); sv.appendChild(orb);
+  const ht = document.createElementNS(NSs, "path"); ht.setAttribute("d", "M430 302 C405 286 398 268 410 258 C418 252 427 256 430 263 C433 256 442 252 450 258 C462 268 455 286 430 302Z"); ht.setAttribute("fill", "#fff"); ht.setAttribute("id", "ht2"); sv.appendChild(ht);
+  for (let k = 0; k < 18; k++) { const c = document.createElementNS(NSs, "circle"); c.setAttribute("fill", k % 3 ? "#7fc4c9" : "#ffffff"); sv.appendChild(c); ENP.push({ c, x: 120 + ((k * 137) % 620), sp: 0.25 + (k % 5) * 0.07, ph: (k * 0.37) % 1, r: 3 + (k % 4) * 1.6 }); }
+})();
+const HW = [];
+// 3c whatsapp audio message + pill
+const wa = add(`<div class="wa" style="left:0;top:0;width:860px"><div class="av" style="width:96px;height:96px;font-size:34px">CS</div>
+  <div><div class="nm">Cata Schefer <span>· Audio</span></div><div class="mini">${[...Array(44)].map((_, i) => `<b style="height:${10 + Math.abs(Math.sin(i * 1.3) * Math.cos(i*0.41) * 34)}px"></b>`).join("")}</div></div></div>`, { left: "110px", top: "920px", width: "860px" });
+const pill3 = makePill(110, 1150, 860);
+
+/* ================= SCENE 4: anytime + infinite ================= */
+const pill4 = makePill(160, 330, 760);
+const dots = add(`<div class="dots"><i></i><i></i><i></i></div>`, { left: "0", top: "600px", width: "1080px" });
+const s4l = [
+  add(`<div class="serif" style="font-size:80px;text-align:center;width:1080px">En el colectivo.</div>`, { left: "0", top: "720px" }),
+  add(`<div class="serif" style="font-size:80px;text-align:center;width:1080px">Antes de dormir.</div>`, { left: "0", top: "830px" }),
+  add(`<div class="serif" style="font-size:80px;text-align:center;width:1080px">Cuando necesites</div><div class="serif" style="font-size:80px;text-align:center;width:1080px">reconectar.</div>`, { left: "0", top: "940px" }),
+];
+const icons = add(`<div class="icons">${icon("i-bus")}${icon("i-moon")}${icon("i-head")}</div>`, { left: "0", top: "1260px", width: "1080px" });
+const iconEls = icons.querySelectorAll("svg");
+const inf = add(`<svg width="300" height="150" viewBox="0 0 300 150" style="overflow:visible"><path id="infp" d="M150 75 C 115 25, 40 25, 40 75 C 40 125, 115 125, 150 75 C 185 25, 260 25, 260 75 C 260 125, 185 125, 150 75 Z" fill="none" stroke="#fffdf8" stroke-width="9" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg>`, { left: "390px", top: "650px" });
+const s4b = add(`<div class="serif" style="font-size:100px;text-align:center;width:1080px">${L("Escuchalo")}${L('<span class="it uw">infinitas veces.</span>')}</div>`, { left: "0", top: "870px" });
+const ul4 = uwRef(s4b);
+
+/* ================= SCENE 5: soul message ================= */
+const s5 = add(`<div class="serif" style="font-size:90px;text-align:center;width:1080px">${L("Tu Alma tiene algo")}${L('<span class="it uw">para decirte.</span>')}</div>`, { left: "0", top: "880px" });
+const ul5 = uwRef(s5);
+
+/* ================= SCENE 6: end card ================= */
+const e2 = add(`<div style="text-align:center;width:1080px"><div class="serif" style="font-size:58px;font-weight:600;letter-spacing:0.26em;margin-left:0.26em">SERENDIPIA</div><div style="font:500 20px Montserrat;letter-spacing:0.42em;margin-top:12px;opacity:.9">ENCUENTROS CON TU SER</div></div>`, { left: "0", top: "560px" });
+const e3 = add(`<div class="eyebrow" style="justify-content:center;width:1080px"><i></i>Sanación a distancia<i></i></div>`, { left: "0", top: "720px" });
+const e4 = add(`<div class="serif" style="font-size:156px;text-align:center;width:1080px">${L('<span class="uw">Soul Reset</span>')}</div>`, { left: "0", top: "780px" });
+const ul6 = uwRef(e4);
+const e5 = add(`<div style="font:500 40px Montserrat;text-align:center;width:1080px">con Cata Schefer</div>`, { left: "0", top: "1010px" });
+const ring = add(``, { left: "264px", top: "1102px", width: "552px", height: "136px" }, "el ring");
+const e6 = add(`<div class="btnCta">Link con más información<span class="arr">${icon("i-arrow")}</span></div>`, { left: "272px", top: "1110px" });
+const e8 = add(`<div class="serif it" style="font-size:54px;text-align:center;width:1080px">Te lleva a la tienda y comprás</div>`, { left: "0", top: "1285px" });
+const e7 = add(`<div style="font:500 30px Montserrat;text-align:center;width:1080px;text-decoration:underline;text-underline-offset:8px;opacity:.95">encuentrosserendipia.mitiendanube.com</div>`, { left: "0", top: "1385px" });
+
+/* ================= render ================= */
+const T = { s1: 0, s2: 4.3, cream: 7.45, s3a: 7.6, s3b: 10.3, s3c: 13.0, sage: 15.55, s4: 15.75, s4b: 18.6, s5: 21.1, s6: 23.9 };
+
+function render(t) {
+  // ambient
+  MOTES.forEach((o) => {
+    const y = ((o.y - t * o.sp) % 1920 + 1920) % 1920;
+    o.m.style.transform = `translate(${o.x + Math.sin(t * 0.6 + o.ph) * 20}px, ${y}px) scale(${o.s})`;
+    o.m.style.opacity = 0.35 + 0.35 * Math.sin(t * 1.3 + o.ph);
+  });
+  // cream layer: circle wipe in, circle shrink out
+  const rIn = inOutCubic(P(t, T.cream, 0.75)), rOut = inOutCubic(P(t, T.sage, 0.75));
+  $("bgCream").style.clipPath = `circle(${(rIn * (1 - rOut) * 1250).toFixed(1)}px at 50% 55%)`;
+
+  /* S1 */
+  lines(s1a, t, 0.25, T.s2 - 0.35);
+  lines(s1b, t, 0.85, T.s2 - 0.32);
+  vis(s1eq, t, 1.5, T.s2 - 0.3, { dy: 0, s0: 0.4 });
+  vis(pill1.el, t, 1.6, T.s2 - 0.28, { dy: 30, s0: 0.85 });
+  pill1.el.style.transformOrigin = "0% 50%";
+  updPill(pill1, t, 2.0);
+  lines(s1c, t, 2.4, T.s2 - 0.25);
+  draw(ul1, t, 3.15); ul1.parentNode.style.opacity = 1 - P(t, T.s2 - 0.3, 0.3);
+
+  /* S2 */
+  vis(s2e, t, T.s2 + 0.1, T.s3a - 0.45, { dy: 20 });
+  lines(s2t, t, T.s2 + 0.2, T.s3a - 0.45, 0.11);
+  draw(ul2, t, T.s2 + 1.0, 0.6); ul2.parentNode.style.opacity = 1 - P(t, T.s3a - 0.45, 0.3);
+  vis(s2s, t, T.s2 + 1.2, T.s3a - 0.45, { dy: 20 });
+  vis(pill2.el, t, T.s2 + 1.5, T.s3a - 0.45, { dy: 40 });
+  updPill(pill2, t, T.s2 + 1.8);
+
+  /* S3 steps indicator */
+  vis(steps, t, T.s3a, T.sage - 0.2, { dy: -20 });
+  const stage3 = t < T.s3b ? 0 : t < T.s3c ? 1 : 2;
+  stepC.forEach((c, i) => {
+    const done = i < stage3, act = i === stage3;
+    c.className = "c" + (done ? " done" : act ? " act" : "");
+    c.innerHTML = done ? icon("i-check") : String(i + 1);
+    const popT = [T.s3a + 0.2, T.s3b, T.s3c][i];
+    const k = Math.sin(Math.PI * P(t, popT, 0.35)) * 0.12;
+    c.style.transform = `scale(${1 + k})`;
+  });
+  stepL[0].style.transform = `scaleX(${inOutCubic(P(t, T.s3b - 0.15, 0.4))})`;
+  stepL[1].style.transform = `scaleX(${inOutCubic(P(t, T.s3c - 0.15, 0.4))})`;
+  const heads = [[T.s3a + 0.15, T.s3b - 0.4], [T.s3b + 0.15, T.s3c - 0.4], [T.s3c + 0.15, T.sage - 0.35]];
+  s3h.forEach((h, i) => { lines(h, t, heads[i][0], heads[i][1]); draw(ul3[i], t, heads[i][0] + 0.6); ul3[i].parentNode.style.opacity = 1 - P(t, heads[i][1], 0.3); });
+  vis(s3sub[1], t, T.s3b + 0.6, T.s3c - 0.4, { dy: 16 });
+  vis(s3sub[2], t, T.s3c + 0.6, T.sage - 0.35, { dy: 16 });
+  // 3a chat
+  vis(chat, t, T.s3a + 0.45, T.s3b - 0.4, { dy: 80, s0: 0.94 });
+  const txt = "Tu nombre completo", n = Math.floor(clamp((t - (T.s3a + 0.95)) / 0.7) * txt.length);
+  $("typed").textContent = txt.slice(0, n);
+  const bub = chat.querySelector(".bubble");
+  bub.style.opacity = t > T.s3a + 0.9 ? 1 : 0;
+  bub.style.transform = `scale(${outBack(P(t, T.s3a + 0.9, 0.35))})`; bub.style.transformOrigin = "100% 100%";
+  chips.forEach((c, i) => { const a = outBack(P(t, T.s3a + 1.75 + i * 0.16, 0.4), 2); c.style.transform = `scale(${a})`; c.style.opacity = clamp(a); });
+  $("caret").style.opacity = Math.floor(t * 2.4) % 2 ? 1 : 0;
+  // 3b paper
+  vis(paper, t, T.s3b + 0.45, T.s3c - 0.4, { dy: 80, s0: 0.94 });
+  { const u = t - T.s3b;
+    ENR.forEach((c, k) => { const p = ((u * 0.45 + k / 4) % 1 + 1) % 1; c.setAttribute("r", 70 + p * 230); c.setAttribute("opacity", (1 - p) * 0.7); });
+    const br = 1 + 0.06 * Math.sin(u * 3); $("orb2").setAttribute("r", 70 * br * outBack(P(t, T.s3b + 0.7, 0.5), 2)); $("glow").setAttribute("r", 230 * br);
+    $("ht2").setAttribute("transform", `translate(430 280) scale(${outBack(P(t, T.s3b + 0.9, 0.5), 2.2) * br}) translate(-430 -280)`);
+    ENP.forEach((o) => { const p = ((u * o.sp + o.ph) % 1 + 1) % 1; o.c.setAttribute("cx", o.x + Math.sin(u * 2 + o.ph * 6) * 14); o.c.setAttribute("cy", 520 - p * 480); o.c.setAttribute("r", o.r); o.c.setAttribute("opacity", Math.sin(Math.PI * p) * 0.9); });
+  }
+  // 3c whatsapp -> pill
+  vis(wa, t, T.s3c + 0.45, T.sage - 0.35, { dy: 70, s0: 0.94 });
+  vis(pill3.el, t, T.s3c + 1.15, T.sage - 0.35, { dy: 60 });
+  updPill(pill3, t, T.s3c + 1.45);
+
+  /* S4 */
+  vis(pill4.el, t, T.s4 + 0.1, T.s5 - 0.45, { dy: -40 });
+  updPill(pill4, t, T.s4 + 0.3, 0.05);
+  vis(dots, t, T.s4 + 0.3, T.s4b - 0.4, { dy: 0 });
+  const di = dots.querySelectorAll("i");
+  const seg = [T.s4 + 0.35, T.s4 + 1.15, T.s4 + 1.95];
+  di.forEach((d, i) => (d.className = t >= seg[i] ? "on" : ""));
+  s4l.forEach((l, i) => vis(l, t, seg[i], T.s4b - 0.4, { dy: 30 }));
+  vis(icons, t, T.s4 + 0.35, T.s5 - 0.45, { dy: 30 });
+  iconEls.forEach((s, i) => { const a = P(t, seg[i], 0.5); s.style.opacity = 0.35 + 0.65 * a; s.style.transform = `scale(${1 + 0.18 * Math.sin(Math.PI * a)})`; });
+  vis(inf, t, T.s4b, T.s5 - 0.45, { dy: 0, s0: 0.7 });
+  $("infp").style.strokeDashoffset = 1 - inOutCubic(P(t, T.s4b, 1.0));
+  lines(s4b, t, T.s4b + 0.35, T.s5 - 0.45);
+  draw(ul4, t, T.s4b + 1.1); ul4.parentNode.style.opacity = 1 - P(t, T.s5 - 0.45, 0.3);
+
+  /* S5 */
+  const op = P(t, T.s5 - 0.2, 0.8) * (1 - P(t, T.s6 - 0.4, 0.6));
+  $("orb").style.opacity = op;
+  $("orb").style.transform = `translate(${Math.sin(t * 0.7) * 30}px, ${Math.cos(t * 0.5) * 24}px) scale(${0.9 + 0.08 * Math.sin(t * 1.6)})`;
+  lines(s5, t, T.s5 + 0.2, T.s6 - 0.4, 0.2);
+  draw(ul5, t, T.s5 + 1.0, 0.6); ul5.parentNode.style.opacity = 1 - P(t, T.s6 - 0.4, 0.3);
+
+  /* S6 */
+  const END = 99;
+  vis(e2, t, T.s6 + 0.3, END, { dy: 24 });
+  vis(e3, t, T.s6 + 0.6, END, { dy: 18 });
+  lines(e4, t, T.s6 + 0.7, END, 0.11);
+  draw(ul6, t, T.s6 + 1.4, 0.6);
+  vis(e5, t, T.s6 + 1.5, END, { dy: 18 });
+  vis(e6, t, T.s6 + 1.8, END, { dy: 30, s0: 0.9 });
+  const pulse = (t - (T.s6 + 2.6)) % 1.6;
+  ring.style.opacity = t > T.s6 + 2.6 ? (1 - pulse / 1.0) * (pulse < 1 ? 1 : 0) : 0;
+  ring.style.transform = `scale(${1 + 0.12 * clamp(pulse)})`;
+  e6.style.transform += ` scale(${1 + 0.025 * Math.sin(Math.max(0, t - T.s6 - 2.6) * 4)})`;
+  vis(e8, t, T.s6 + 2.1, END, { dy: 18 });
+  vis(e7, t, T.s6 + 2.35, END, { dy: 18 });
+}
+
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920, 1); $("stage").style.transform = s < 1 ? `scale(${s})` : ""; }
+window.addEventListener("load", () => {
+  document.fonts.ready.then(() => {
+    const bw = e6.querySelector(".btnCta").offsetWidth;
+    e6.style.left = (540 - bw / 2) + "px";
+    Object.assign(ring.style, { left: (540 - bw / 2 - 8) + "px", width: (bw + 16) + "px" });
+    window.tl = { seek: render, duration: DURATION };
+    render(0); fit(); addEventListener("resize", fit);
+    const q = new URLSearchParams(location.search);
+    if (!q.has("render")) { const st = performance.now(); const loop = () => { render(((performance.now() - st) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* Reel 4 additions (on top of style.css + lenguaje.css). */
+.hook-ioma { font-size: 132px; margin: 6px 0 8px; }
+.t-hook.t2 { margin-top: 0; }
+.cud-note { margin-top: 34px; font-size: 34px; font-weight: 500; opacity: 0.85; }
+
+.steps { margin-top: 30px; gap: 20px; }
+.steps .card { width: 880px; height: auto; min-height: 118px; padding: 20px 26px 20px 20px; font-size: 37px; line-height: 1.22; }
+.steps .tx { flex: 1; }
+.steps .card.note { background: rgba(227, 235, 245, 0.8); font-weight: 500; }
+.ok { width: 58px; height: 58px; flex: none; margin-left: 20px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 0 8px 20px rgba(208, 38, 47, 0.3); }
+.ok svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+#s4 .card, #s5 .card { width: 880px; }
+#s5 .cards { gap: 18px; }
+#s6 .body.big { font-size: 46px; }
+#s6 .logo-card { margin-top: 64px; }

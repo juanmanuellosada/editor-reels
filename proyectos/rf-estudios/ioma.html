@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>RF — IOMA + CUD: primeros pasos</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="lenguaje.css" />
+<link rel="stylesheet" href="ioma.css" />
+</head>
+<body>
+  <!-- Reel 4: copy from the @rf.centroaudiologico carousel "¿Tenés IOMA y CUD pero no sabés por dónde empezar?" + its caption. -->
+  <div id="stage" class="stage">
+
+    <div class="bg" id="bg">
+      <div class="layer l-light"></div>
+      <div class="layer l-deep wipe" id="bg-deep"></div>
+      <div class="layer l-light wipe" id="bg-light2"></div>
+      <div class="layer l-warm wipe" id="bg-warm"></div>
+      <div class="blobs" id="blobs"></div>
+      <svg class="rings" id="rings" viewBox="0 0 1300 1300"></svg>
+    </div>
+    <svg class="wave" id="wave" viewBox="0 0 1080 200"><path id="wave-path" pathLength="1"/></svg>
+    <div class="sweep" id="sweep"></div>
+
+    <img class="mark mark-color" id="mark-color" src="assets/img/logo-color.png" alt="" />
+    <img class="mark mark-white" id="mark-white" src="assets/img/logo-white.png" alt="" />
+
+    <!-- 1. HOOK -->
+    <section class="scene" id="s1">
+      <div class="col" style="top:520px">
+        <div class="rule"></div>
+        <h1 class="title t-hook">
+          <span class="ln"><span class="li w300">¿Tenés</span></span>
+        </h1>
+        <div class="ioma hook-ioma">
+          <span class="ln"><span class="li"><span class="hl red">IOMA</span><span class="plus-t">+</span><span class="hl red">CUD</span></span></span>
+        </div>
+        <h1 class="title t-hook t2">
+          <span class="ln"><span class="li w300">pero no sabés</span></span>
+          <span class="ln"><span class="li w300">por dónde</span></span>
+          <span class="ln"><span class="li"><span class="hl">empezar</span><span class="w300">?</span></span></span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- 2. CUD (dark) -->
+    <section class="scene dark" id="s2">
+      <div class="col" style="top:560px">
+        <div class="rule"></div>
+        <div class="badge inv"><svg viewBox="0 0 24 24"><use href="#i-access"/></svg></div>
+        <h2 class="title t-mid">
+          <span class="ln"><span class="li w300">Con tu CUD</span></span>
+          <span class="ln"><span class="li w300">podés consultar por</span></span>
+          <span class="ln"><span class="li"><span class="hl inv">prestaciones de</span></span></span>
+          <span class="ln"><span class="li"><span class="hl inv">atención</span></span></span>
+          <span class="ln"><span class="li"><span class="hl inv">audiológica</span><span class="w300">.</span></span></span>
+        </h2>
+        <p class="body cud-note"><span class="ln"><span class="li">CUD: Certificado Único de Discapacidad.</span></span></p>
+      </div>
+    </section>
+
+    <!-- 3. FIRST STEPS -->
+    <section class="scene" id="s3">
+      <div class="col" style="top:430px">
+        <div class="rule"></div>
+        <h2 class="title t-mid">
+          <span class="ln"><span class="li">IOMA + CUD:</span></span>
+          <span class="ln"><span class="li"><span class="hl red">primeros pasos</span><span class="w300">.</span></span></span>
+        </h2>
+        <div class="cards tight steps">
+          <div class="card"><span class="c-ic"><svg viewBox="0 0 24 24"><use href="#i-id"/></svg></span><span class="c-div"></span><span class="tx">Credencial de IOMA.</span><span class="ok"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span></div>
+          <div class="card"><span class="c-ic"><svg viewBox="0 0 24 24"><use href="#i-access"/></svg></span><span class="c-div"></span><span class="tx">CUD vigente.</span><span class="ok"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span></div>
+          <div class="card"><span class="c-ic"><svg viewBox="0 0 24 24"><use href="#i-docplus"/></svg></span><span class="c-div"></span><span class="tx">Documentación médica que corresponda.</span><span class="ok"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span></div>
+          <div class="card note"><span class="c-ic"><svg viewBox="0 0 24 24"><use href="#i-file"/></svg></span><span class="c-div"></span><span class="tx">Según la prestación, puede requerirse autorización.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DOUBTS -->
+    <section class="scene" id="s4">
+      <div class="col" style="top:640px">
+        <div class="rule"></div>
+        <div class="badge"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></div>
+        <h2 class="title t-mid">
+          <span class="ln"><span class="li w300">¿No sabés qué</span></span>
+          <span class="ln"><span class="li"><span class="hl">documentación</span></span></span>
+          <span class="ln"><span class="li w300">necesitás?</span></span>
+        </h2>
+        <div class="cards">
+          <div class="card"><span class="c-ic"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span><span class="c-div"></span>Consultanos y te orientamos.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHATSAPP + WHERE + WHEN (warm) -->
+    <section class="scene" id="s5">
+      <div class="col" style="top:560px">
+        <div class="rule"></div>
+        <h2 class="title t-mid">
+          <span class="ln"><span class="li w300">Pedí tu turno</span></span>
+          <span class="ln"><span class="li w300">por <span class="hl">WhatsApp</span></span></span>
+        </h2>
+        <div class="wa-pill">
+          <span class="wa-ic"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></span>
+          <span class="wa-div"></span>
+          <span class="wa-num">+54 11 3059-2705</span>
+        </div>
+        <div class="cards">
+          <div class="card tall"><span class="c-ic"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span class="c-div"></span>
+            <span class="addr"><b>Av. Meeks 71 · Lomas de Zamora</b><span>Galería Paseo del Aljibe · 1° piso · Consultorio 22</span></span>
+          </div>
+          <div class="card"><span class="c-ic"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg></span><span class="c-div"></span>Lunes a viernes · 9 a 18 hs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING -->
+    <section class="scene" id="s6">
+      <div class="col center" style="top:500px">
+        <div class="rule"></div>
+        <h2 class="title t-close2">
+          <span class="ln"><span class="li"><span class="hl">Te esperamos</span></span></span>
+          <span class="ln"><span class="li w300">para tus chequeos</span></span>
+          <span class="ln"><span class="li w300">y cuidar tu audición.</span></span>
+        </h2>
+        <span class="heart-ic small"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span>
+        <p class="body big">
+          <span class="ln"><span class="li">Guardá este video y</span></span>
+          <span class="ln"><span class="li"><b>compartilo</b> con quien lo necesite.</span></span>
+        </p>
+        <div class="logo-card"><img src="assets/img/logo-color.png" alt="RF Centro Audiológico Integral" /></div>
+      </div>
+    </section>
+
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <g id="i-heart"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></g>
+        <g id="i-pin"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></g>
+        <g id="i-chat"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.8V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></g>
+        <g id="i-wa"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z"/><path d="M9.2 8.4c.3-.4.7-.4.9 0l.8 1.7c.1.3 0 .5-.2.7l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.4-.3.7-.2l1.7.8c.4.2.4.6 0 .9-.6.6-1.5 1-2.4.7a7.6 7.6 0 0 1-5-5c-.3-.9.1-1.8.7-2.4z"/></g>
+        <g id="i-clock"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g>
+        <g id="i-id"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><circle cx="8.5" cy="10.6" r="2"/><path d="M5.6 15.6c.6-1.4 1.6-2.1 2.9-2.1s2.3.7 2.9 2.1"/><path d="M14 10h4.2M14 13.4h3"/></g>
+        <g id="i-access"><circle cx="11" cy="4.3" r="1.6"/><path d="M11 7.5v5.8h5l2.2 5.2"/><path d="M11 10h4"/><path d="M8.2 10.6a5.6 5.6 0 1 0 7.6 7.4"/></g>
+        <g id="i-docplus"><path d="M6 3.5h8.5L18 7v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M12 10v6M9 13h6"/></g>
+        <g id="i-file"><path d="M6 3.5h8.5L18 7v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M9 11h6M9 14h6M9 17h4"/></g>
+        <g id="i-check"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></g>
+      </defs>
+    </svg>
+  </div>
+
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="ioma.js"></script>
+</body>
+</html>

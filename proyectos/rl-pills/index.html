@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Rompiendo Límites — actividades</title>
+<style>
+  @font-face { font-family: "Russo One"; src: url("fnt/russo-one-latin-400-normal.woff2") format("woff2"); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  .stage { position: relative; overflow: hidden; transform-origin: 0 0;
+    background: radial-gradient(ellipse 80% 55% at 70% 72%, #1a1d17 0%, #121212 55%, #0d0d0d 100%); }
+  .stage svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .logo { position: absolute; display: block; }
+  text { font-family: "Russo One"; fill: #fff; }
+  .ic { fill: none; stroke: #a3f54a; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <img class="logo" id="logo" src="logo.png" alt="" />
+  <svg id="svg">
+    <defs>
+      <!-- gooey outline: blur + alpha threshold merges nearby shapes, erode/out keeps only the contour -->
+      <filter id="goo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b" />
+        <feColorMatrix in="b" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 34 -16" result="g" />
+        <feMorphology in="g" operator="erode" radius="2.6" result="e" />
+        <feComposite in="g" in2="e" operator="out" result="o" />
+        <feFlood flood-color="#a3f54a" />
+        <feComposite in2="o" operator="in" />
+      </filter>
+      <g id="i-bolt"><path d="M13.5 2.5 5 13.5h6l-1.5 8 9-11.5h-6z"/></g>
+      <g id="i-kb"><path d="M8.6 9.2V7.6a3.4 3.4 0 0 1 6.8 0v1.6"/><circle cx="12" cy="15" r="6"/><path d="M10 15h4"/></g>
+      <g id="i-heart"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></g>
+      <g id="i-watch"><circle cx="12" cy="13.5" r="7.2"/><path d="M12 13.5V9.6M10 3h4M12 3v3.2M18.2 7.2l1.3-1.3"/></g>
+      <g id="i-target"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="0.9"/></g>
+      <g id="i-steps"><path d="M4 19.5h4.5v-4H4zM9.75 19.5h4.5v-8h-4.5zM15.5 19.5H20v-12h-4.5z"/></g>
+    </defs>
+    <g id="gooLayer" filter="url(#goo)"></g>
+    <g id="fgLayer"></g>
+  </svg>
+</div>
+<script>
+/* Pure function of time (render(t)) so render.mjs can seek frame by frame.
+   Reference move: giant outlined capsules shrink into a wobbly gooey column, drop into a
+   right-aligned staircase, then stretch left while a bubble buds off each one carrying an icon
+   and the label slides up inside. */
+const q = new URLSearchParams(location.search);
+const FMT = q.get("fmt") === "916" ? "916" : "45";
+const W = 1080, H = FMT === "916" ? 1920 : 1350;
+const DURATION = 6.5;
+const CFG = FMT === "916"
+  ? { xR: 1000, bottom: 1520, h: 118, gap: 28, font: 56, pad: 48, r: 52, logoX: 74, logoY: 150, logoW: 500 }
+  : { xR: 1000, bottom: 1250, h: 106, gap: 24, font: 50, pad: 44, r: 46, logoX: 72, logoY: 90, logoW: 430 };
+const ITEMS = [
+  { t: "CROSSFIT", ic: "i-bolt" },
+  { t: "FUNCIONAL", ic: "i-kb" },
+  { t: "COMUNIDAD", ic: "i-heart" },
+  { t: "CLASES GUIADAS", ic: "i-watch" },
+  { t: "PERSONALIZADO", ic: "i-target" },
+  { t: "TODOS LOS NIVELES", ic: "i-steps" },
+];
+const N = ITEMS.length;
+const $ = (s) => document.getElementById(s);
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+const stage = $("stage"); stage.style.width = W + "px"; stage.style.height = H + "px";
+const svg = $("svg"); svg.setAttribute("width", W); svg.setAttribute("height", H);
+const logo = $("logo"); Object.assign(logo.style, { left: CFG.logoX + "px", top: CFG.logoY + "px", width: CFG.logoW + "px" });
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const outBack = (p, s = 1.35) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const inOutQuart = (p) => (p < 0.5 ? 8 * p ** 4 : 1 - Math.pow(-2 * p + 2, 4) / 2);
+
+/* build */
+const goo = $("gooLayer"), fg = $("fgLayer"), defs = svg.querySelector("defs");
+const rows = ITEMS.map((it, i) => {
+  const pill = mk("rect", { fill: "#fff" }, goo);
+  const dot = mk("circle", { fill: "#fff" }, goo);
+  const clip = mk("clipPath", { id: "c" + i }, defs);
+  const clipRect = mk("rect", {}, clip);
+  const tg = mk("g", { "clip-path": `url(#c${i})` }, fg);
+  const text = mk("text", { "font-size": CFG.font, "text-anchor": "end" }, tg);
+  text.textContent = it.t;
+  const icon = mk("use", { href: "#" + it.ic, class: "ic" }, fg);
+  return { pill, dot, clipRect, text, icon };
+});
+
+let FINAL;
+function layout() {
+  FINAL = rows.map((r, i) => {
+    const tw = r.text.getComputedTextLength() * 1.02 + 12;    // + room for the italic skew
+    const w = tw + CFG.pad * 2;
+    const cy = CFG.bottom - (N - 1 - i) * (CFG.h + CFG.gap) - CFG.h / 2;
+    return { w, cy, cx: CFG.xR - w / 2 };
+  });
+}
+
+/* geometry of pill i at time t: {cx, cy, w, h} */
+function pillAt(i, t) {
+  const f = FINAL[i];
+  const h = CFG.h;
+  // A: giant capsules, stacked through the frame
+  const bigH = H * 0.42, bigW = W * 1.9;
+  const A = { cx: W / 2, cy: H * 0.48 + (i - (N - 1) / 2) * (bigH + 24), w: bigW, h: bigH };
+  // B: compact column in the middle
+  const colH = h * 1.05, colStep = colH + 10;
+  const B = { cx: W * 0.5, cy: H * 0.5 + (i - (N - 1) / 2) * colStep, w: 250, h: colH };
+  // C: small capsules in the final rows, right-aligned
+  const cw = 170;
+  const C = { cx: CFG.xR - cw / 2, cy: f.cy, w: cw, h };
+  // D: final width, growing to the left
+  const D = { cx: f.cx, cy: f.cy, w: f.w, h };
+
+  const pAB = inOutQuart(prog(t, 0.1 + i * 0.035, 1.05));
+  const pBC = inOutCubic(prog(t, 1.25 + (N - 1 - i) * 0.055, 0.7));
+  const pCD = outBack(prog(t, 2.05 + (N - 1 - i) * 0.085, 0.62), 1.1);
+  let g = {
+    cx: lerp(A.cx, B.cx, pAB), cy: lerp(A.cy, B.cy, pAB),
+    w: lerp(A.w, B.w, pAB), h: lerp(A.h, B.h, pAB),
+  };
+  // organic wobble while the column forms and travels
+  const wob = Math.sin(Math.PI * clamp(pAB + pBC * 0.6, 0, 1)) * (1 - pCD);
+  g.cx += wob * 34 * Math.sin(t * 7.5 + i * 1.7);
+  g.w *= 1 + wob * 0.12 * Math.sin(t * 9 + i * 2.3);
+  g = { cx: lerp(g.cx, C.cx, pBC), cy: lerp(g.cy, C.cy, pBC), w: lerp(g.w, C.w, pBC), h: lerp(g.h, C.h, pBC) };
+  // stretch left keeping the right edge
+  const right = g.cx + g.w / 2;
+  const w = lerp(g.w, D.w, pCD);
+  g = { cx: lerp(right, CFG.xR, pCD) - w / 2, cy: g.cy, w, h: g.h };
+  return { ...g, pCD };
+}
+
+function render(t) {
+  if (!FINAL) layout();
+  // logo
+  const lp = outCubic(prog(t, 0.35, 0.7));
+  logo.style.opacity = lp;
+  logo.style.transform = `translateY(${lerp(-24, 0, lp)}px)`;
+
+  rows.forEach((r, i) => {
+    const g = pillAt(i, t);
+    const x = g.cx - g.w / 2, y = g.cy - g.h / 2;
+    for (const el of [r.pill, r.clipRect]) {
+      el.setAttribute("x", x); el.setAttribute("y", y);
+      el.setAttribute("width", Math.max(1, g.w)); el.setAttribute("height", g.h);
+      el.setAttribute("rx", g.h / 2);
+    }
+    // bubble buds off the left end
+    const tb = 2.2 + (N - 1 - i) * 0.085;
+    const pb = prog(t, tb, 0.55);
+    const rr = CFG.r * outBack(clamp(pb * 1.4), 1.6);
+    const left = x;
+    const startX = left + CFG.r * 0.9, endX = left - CFG.r - 3;
+    const bx = lerp(startX, endX, outCubic(pb));
+    r.dot.setAttribute("cx", bx); r.dot.setAttribute("cy", g.cy);
+    r.dot.setAttribute("r", pb > 0 ? Math.max(0, rr) : 0);
+    // icon inside the bubble
+    const ip = outBack(prog(t, tb + 0.25, 0.45), 2);
+    const s = (CFG.r * 1.32) / 24 * ip;
+    r.icon.setAttribute("transform", `translate(${bx} ${g.cy}) rotate(${lerp(-40, 0, clamp(ip))}) scale(${Math.max(0.0001, s)}) translate(-12 -12)`);
+    r.icon.setAttribute("stroke-width", 1.9);
+    r.icon.style.opacity = ip > 0 ? 1 : 0;
+    // label slides up inside the capsule
+    const tp = outCubic(prog(t, 2.3 + (N - 1 - i) * 0.085, 0.55));
+    const baseline = g.cy + CFG.font * 0.36;
+    r.text.setAttribute("x", CFG.xR - CFG.pad);
+    r.text.setAttribute("y", lerp(baseline + g.h, baseline, tp));
+    r.text.setAttribute("transform", `skewX(-11) translate(${(baseline) * Math.tan(11 * Math.PI / 180)} 0)`);
+    r.text.style.opacity = tp > 0 ? 1 : 0;
+  });
+
+  // hold: a light sweep runs down the list (lime fill flash behind each label)
+  rows.forEach((r, i) => {
+    const p = prog(t, 3.6 + i * 0.12, 0.5);
+    const k = Math.sin(Math.PI * p);
+    r.text.style.fill = `rgb(${Math.round(lerp(255, 163, k))},${Math.round(lerp(255, 245, k))},${Math.round(lerp(255, 74, k))})`;
+  });
+}
+
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H, 1);
+  stage.style.transform = s < 1 ? `scale(${s})` : "";
+}
+window.addEventListener("load", () => {
+  document.fonts.ready.then(() => {
+    layout();
+    window.tl = { seek: render, duration: DURATION };
+    render(0); fit(); addEventListener("resize", fit);
+    if (!q.has("render")) { const st = performance.now(); const loop = () => { render(((performance.now() - st) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+  });
+});
+</script>
+</body>
+</html>

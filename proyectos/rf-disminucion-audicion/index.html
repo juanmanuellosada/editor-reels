@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>RF — ¿Sentís una disminución en tu audición?</title>
+<style>
+@font-face { font-family: "MS"; font-weight: 400; src: url("fnt/montserrat-latin-400-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 500; src: url("fnt/montserrat-latin-500-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 600; src: url("fnt/montserrat-latin-600-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 700; src: url("fnt/montserrat-latin-700-normal.woff2"); }
+@font-face { font-family: "MS"; font-weight: 800; src: url("fnt/montserrat-latin-800-normal.woff2"); }
+:root { --navy: #1c3d73; --navy2: #2a5596; --red: #d0262f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+.stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; font-family: "MS", sans-serif; color: var(--navy); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(ellipse 70% 40% at 92% 96%, rgba(208,38,47,0.14), transparent 70%), radial-gradient(ellipse 80% 55% at 10% 10%, rgba(255,255,255,0.95), transparent 70%), linear-gradient(162deg, #f3f6fa 0%, #e2e9f2 34%, #c4d3e7 70%, #a6bcd9 100%); }
+.blob { position: absolute; border-radius: 50%; }
+svg.deco { position: absolute; left: 0; top: 0; overflow: visible; }
+.el { position: absolute; opacity: 0; will-change: transform, opacity; }
+.ln { display: block; overflow: hidden; padding: 0.06em 0.12em 0.14em; margin: -0.06em -0.12em -0.14em; }
+.li { display: inline-block; white-space: nowrap; }
+.hl { display: inline-block; background: var(--navy); color: #fff; padding: 0.02em 0.2em 0.06em; border-radius: 0.16em; }
+.hl.red { background: var(--red); }
+.ttl { text-align: center; width: 1080px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.1; }
+.w6 { font-weight: 600; }
+.body { text-align: center; width: 900px; font-weight: 500; font-size: 46px; line-height: 1.34; }
+.body b { font-weight: 800; }
+.icn { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.badgeC { width: 230px; height: 230px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; box-shadow: 0 22px 50px rgba(28,61,115,0.3), 0 0 0 18px rgba(255,255,255,0.5); }
+.card { position: absolute; left: 100px; width: 880px; min-height: 160px; display: flex; align-items: center; padding: 24px 34px 24px 26px; border-radius: 34px;
+  background: rgba(255,255,255,0.82); border: 2px solid rgba(255,255,255,0.95); box-shadow: 0 16px 40px rgba(28,61,115,0.12); }
+.card .ic { width: 108px; height: 108px; flex: none; border-radius: 50%; background: #e3ebf5; border: 2px solid #b9cbe2; display: grid; place-items: center; }
+.card .ic svg { width: 66px; height: 66px; overflow: visible; }
+.card .ic .s { fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card .dv { width: 3px; height: 84px; background: #b9cbe2; margin: 0 28px 0 26px; flex: none; }
+.card .tx { font-weight: 600; font-size: 40px; line-height: 1.25; }
+.panelW { position: absolute; left: 100px; width: 880px; border-radius: 40px; background: rgba(255,255,255,0.88); border: 2px solid #fff; box-shadow: 0 24px 60px rgba(28,61,115,0.16); }
+.logoS { position: absolute; left: 400px; top: 1600px; width: 280px; }
+.logoCard { position: absolute; left: 270px; top: 1480px; width: 540px; padding: 34px 40px; border-radius: 40px; background: rgba(255,255,255,0.92); box-shadow: 0 24px 60px rgba(28,61,115,0.18); }
+.logoCard img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div id="blobs"></div>
+  <svg class="deco" width="1080" height="1920" id="deco"></svg>
+  <div id="L"></div>
+  <img class="el logoS" id="logo" src="img/logo-color.png" alt="RF Centro Audiológico Integral" />
+</div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="i-ear"><path d="M7 9.5a5 5 0 0 1 10 0c0 2.6-1.6 3.6-2.7 4.7-.9.9-1.3 1.7-1.3 2.8a3 3 0 0 1-5.6 1.4"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.2-1 1.6-1.6 2.3"/></g>
+  <g id="i-heart"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></g>
+  <g id="i-head"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.6"/><rect x="16.5" y="14" width="4" height="6" rx="1.6"/></g>
+</defs></svg>
+<script>
+const DURATION = 36;
+const $ = (s) => document.getElementById(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const P = (t, t0, d) => clamp((t - t0) / d);
+const outQuart = (p) => 1 - Math.pow(1 - p, 4);
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const inCubic = (p) => p * p * p;
+const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const outBack = (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const Lr = $("L");
+function add(html, style = {}, cls = "el") { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; Object.assign(d.style, style); Lr.appendChild(d); return d; }
+const Ln = (h) => `<span class="ln"><span class="li">${h}</span></span>`;
+function vis(el, t, t0, t1, o = {}) {
+  const { dy = 40, dx = 0, dur = 0.55, outDur = 0.35, outDy = -30, s0 = 1 } = o;
+  const a = o.back ? outBack(P(t, t0, dur), o.back) : outQuart(P(t, t0, dur)), b = inCubic(P(t, t1, outDur));
+  el.style.opacity = clamp(a) * (1 - b);
+  el.style.transform = `translate(${(1 - a) * dx}px, ${(1 - a) * dy + b * outDy}px) scale(${lerp(s0, 1, a)})`;
+}
+function lines(el, t, t0, t1, st = 0.1) {
+  el.style.opacity = t >= t0 - 0.01 && t < t1 + 0.6 ? 1 : 0;
+  el.querySelectorAll(".li").forEach((li, i) => {
+    const a = outQuart(P(t, t0 + i * st, 0.6)), b = inCubic(P(t, t1 + i * 0.03, 0.35));
+    li.style.transform = `translateY(${(1 - a) * 115 - b * 115}%)`;
+  });
+}
+const svgI = (id, cls = "icn", w = 120) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" class="${cls}"><use href="#${id}"/></svg>`;
+
+/* background decor (same as RF reels) */
+(function decor() {
+  let s = 9; const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  for (let i = 0; i < 10; i++) {
+    const d = 300 + r() * 500, b = document.createElement("i"); b.className = "blob";
+    const c = i % 4 === 0 ? "rgba(214,90,100,0.10)" : i % 2 ? "rgba(255,255,255,0.5)" : "rgba(150,185,225,0.25)";
+    Object.assign(b.style, { width: d + "px", height: d + "px", left: r() * 1200 - 150 + "px", top: r() * 2000 - 80 + "px", background: `radial-gradient(circle, ${c} 0%, transparent 68%)` });
+    $("blobs").appendChild(b);
+  }
+  let rings = ""; for (let k = 0; k < 5; k++) rings += `<circle cx="1180" cy="1500" r="${170 + k * 120}" fill="none" stroke="#fff" stroke-width="1.6" opacity="${0.5 - k * 0.08}"/>`;
+  const amps = [6, -12, 22, -38, 64, -82, 70, -52, 36, -22, 12, -6]; let d = "M -20 1820 L 560 1820";
+  amps.forEach((a, i) => (d += ` L ${578 + i * 20} ${1820 - a}`)); d += ` L ${578 + amps.length * 20} 1820 L 1100 1820`;
+  $("deco").innerHTML = `<g id="rings">${rings}</g><path id="wave" d="${d}" fill="none" stroke="#d0262f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/>`;
+})();
+
+const S = [0, 4.3, 14.0, 21.2, 28.2, 36];
+
+/* ===== S1 hook ===== */
+const ear = add(`<div class="badgeC">${svgI("i-ear", "icn", 130)}</div>
+  <svg width="300" height="260" viewBox="0 0 300 260" style="position:absolute;left:250px;top:-15px;overflow:visible">${[0, 1, 2].map((i) => `<path class="sw" d="M${30 + i * 45} ${70 - i * 30} Q${70 + i * 55} 130 ${30 + i * 45} ${190 + i * 30}" fill="none" stroke="#d0262f" stroke-width="10" stroke-linecap="round"/>`).join("")}</svg>`, { left: "330px", top: "420px", width: "230px", height: "230px" });
+const vol = add(`<div style="display:flex;gap:14px;align-items:flex-end;height:120px">${[40, 60, 80, 100, 120].map((h) => `<i style="display:block;width:30px;height:${h}px;border-radius:10px;background:#1c3d73"></i>`).join("")}</div>`, { left: "442px", top: "730px" });
+const h1 = add(`<div class="ttl" style="font-size:86px">${Ln('<span class="w6">¿Sentís que cada vez</span>')}${Ln("escuchás")}${Ln('<span class="hl" id="menos" style="display:inline-block;font-size:130px">menos?</span>')}</div>`, { left: "0", top: "920px" });
+
+/* ===== S2 ¿Te pasa que…? ===== */
+const h2 = add(`<div class="ttl" style="font-size:104px">${Ln('¿Te pasa <span class="hl red">que…?</span>')}</div>`, { left: "0", top: "330px" });
+const ICONS = [
+  // repeat: two speech bubbles + loop arrows
+  `<path class="s" d="M3 5.5A2 2 0 0 1 5 3.5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8l-3.5 3v-3H5a2 2 0 0 1-2-2z"/><path class="s b2" d="M18.5 8.5H19a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-.5v2.8l-3.3-2.8H11a2 2 0 0 1-2-2v-1"/><path class="s" d="M7 8h5"/>`,
+  // TV with volume bars
+  `<rect class="s" x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path class="s" d="M8 20.5h8M12 17v3.5"/><g class="vb">${[0, 1, 2, 3].map((i) => `<rect x="${7 + i * 2.7}" y="${13 - (i + 1) * 1.8}" width="1.8" height="${(i + 1) * 1.8}" rx="0.6" fill="#d0262f"/>`).join("")}</g>`,
+  // noisy place: people + noise
+  `<circle class="s" cx="8" cy="8" r="2.6"/><path class="s" d="M3.5 18.5c.6-3.2 2.4-5 4.5-5s3.9 1.8 4.5 5"/><circle class="s" cx="16.5" cy="9" r="2.2"/><path class="s" d="M13.6 17.5c.5-2.6 1.6-4 2.9-4s2.6 1.4 3 4"/><g class="nz"><path class="s" d="M19.5 3.5l1.5-1.5M21 6.5h1.8M2.2 4.5L.8 3.2"/></g>`,
+  // ear + question mark
+  `<path class="s" d="M5.5 9.5a5 5 0 0 1 10 0c0 2.6-1.6 3.6-2.7 4.7-.9.9-1.3 1.7-1.3 2.8a3 3 0 0 1-5.6 1.4"/><path class="s" d="M8.5 9.5a2 2 0 0 1 4 0c0 1.2-1 1.6-1.6 2.3"/><g class="qm"><path class="s" d="M17.8 4.2a1.9 1.9 0 1 1 2.6 1.8c-.6.3-.9.7-.9 1.4" stroke="#d0262f"/><path d="M19.5 9.6h.01" stroke="#d0262f" stroke-width="2.2" stroke-linecap="round"/></g>`,
+];
+const ITEMS = ["Pedís que te repitan las cosas.", "Subís el volumen de la televisión.", "Te cuesta entender conversaciones en lugares ruidosos.", "Sentís que escuchás, pero no terminás de comprender las palabras."];
+const cards = ITEMS.map((tx, i) => add(`<span class="ic"><svg viewBox="0 0 24 24">${ICONS[i]}</svg></span><span class="dv"></span><span class="tx">${tx}</span>`, { top: 600 + i * 215 + "px" }, "el card"));
+
+/* ===== S3 No lo dejes pasar ===== */
+const h3 = add(`<div class="ttl" style="font-size:104px;color:#d0262f">${Ln("¡No lo dejes")}${Ln("pasar!")}</div>`, { left: "0", top: "320px" });
+const chart = add(`<svg width="880" height="440" viewBox="0 0 880 440">
+  <text x="44" y="64" font-family="MS" font-weight="700" font-size="30" fill="#1c3d73">Tu audición</text>
+  <path d="M70 90 V370 H830" fill="none" stroke="#9fb6d3" stroke-width="4" stroke-linecap="round"/>
+  <text x="830" y="412" text-anchor="end" font-family="MS" font-weight="600" font-size="26" fill="#5c7fb5">tiempo →</text>
+  ${[0, 1, 2, 3].map((i) => `<path d="M72 ${130 + i * 60} H830" stroke="#e6edf6" stroke-width="3"/>`).join("")}
+  <path id="decl" d="M80 125 C 240 128, 360 140, 470 175 S 680 270, 820 330" fill="none" stroke="#d0262f" stroke-width="9" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/>
+  <circle id="dot" r="16" fill="#d0262f" stroke="#fff" stroke-width="6"/>
+</svg>`, { top: "640px", height: "440px" }, "el panelW");
+const b3 = add(`<div class="body">La disminución auditiva puede aparecer de manera <b>gradual</b> y muchas veces <b>no la notamos</b> al principio.</div>`, { left: "90px", top: "1170px" });
+
+/* ===== S4 Estudio auditivo (audiogram) ===== */
+const FREQ = ["250", "500", "1k", "2k", "4k", "8k"];
+const OD = [20, 20, 25, 35, 50, 60], OI = [15, 20, 25, 40, 55, 65]; // dB HL (illustrative)
+const ax = (i) => 150 + i * 132, ay = (db) => 175 + db * 4.1;
+const aud = add(`<svg width="880" height="560" viewBox="0 0 880 560">
+  <g transform="translate(40 30)"><circle cx="34" cy="34" r="34" fill="#1c3d73"/><svg x="10" y="10" width="48" height="48" viewBox="0 0 24 24" class="icn" style="stroke-width:1.8"><use href="#i-head"/></svg></g>
+  <text x="120" y="76" font-family="MS" font-weight="700" font-size="32" fill="#1c3d73">Audiometría</text>
+  ${FREQ.map((f, i) => `<text x="${ax(i)}" y="${ay(0) - 26}" text-anchor="middle" font-family="MS" font-weight="600" font-size="24" fill="#5c7fb5">${f}</text><path d="M${ax(i)} ${ay(0) - 10} V${ay(90)}" stroke="#e6edf6" stroke-width="3"/>`).join("")}
+  ${[0, 20, 40, 60, 80].map((d) => `<path d="M110 ${ay(d)} H${ax(5) + 40}" stroke="${d === 0 ? "#c4d0de" : "#eef2f7"}" stroke-width="3"/><text x="96" y="${ay(d) + 8}" text-anchor="end" font-family="MS" font-weight="500" font-size="22" fill="#8aa1c0">${d}</text>`).join("")}
+  <path id="lineOD" d="${OD.map((d, i) => `${i ? "L" : "M"}${ax(i)} ${ay(d)}`).join(" ")}" fill="none" stroke="#d0262f" stroke-width="5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/>
+  <path id="lineOI" d="${OI.map((d, i) => `${i ? "L" : "M"}${ax(i)} ${ay(d)}`).join(" ")}" fill="none" stroke="#2a5596" stroke-width="5" stroke-dasharray="1" pathLength="1" style="stroke-dashoffset:1"/>
+  ${OD.map((d, i) => `<circle class="po" cx="${ax(i)}" cy="${ay(d)}" r="14" fill="#fff" stroke="#d0262f" stroke-width="5"/>`).join("")}
+  ${OI.map((d, i) => `<g class="px" transform="translate(${ax(i)} ${ay(d)})"><path d="M-12 -12 L12 12 M12 -12 L-12 12" stroke="#2a5596" stroke-width="6" stroke-linecap="round"/></g>`).join("")}
+  <g transform="translate(660 72)"><circle cx="0" cy="-8" r="10" fill="#fff" stroke="#d0262f" stroke-width="4"/><text x="20" y="0" font-family="MS" font-weight="600" font-size="22" fill="#5c7fb5">OD</text>
+    <path d="M90 -16 L106 0 M106 -16 L90 0" stroke="#2a5596" stroke-width="4" stroke-linecap="round"/><text x="116" y="0" font-family="MS" font-weight="600" font-size="22" fill="#5c7fb5">OI</text></g>
+</svg>`, { top: "330px", height: "560px" }, "el panelW");
+const b4 = add(`<div class="body" style="font-size:50px">Un <span class="hl" style="font-weight:800">estudio auditivo</span> permite evaluar <b>cómo estás escuchando</b> y detectar posibles dificultades.</div>`, { left: "90px", top: "980px" });
+
+/* ===== S5 cierre ===== */
+const heart = add(`<div class="badgeC" style="background:#d0262f;width:190px;height:190px;box-shadow:0 22px 50px rgba(208,38,47,0.3),0 0 0 16px rgba(255,255,255,0.5)"><svg viewBox="0 0 24 24" width="104" height="104"><use href="#i-heart" fill="#fff"/></svg></div>`, { left: "445px", top: "300px" });
+const c1 = add(`<div class="ttl" style="font-size:66px">${Ln('<span class="w6">Escuchar bien también es</span>')}${Ln('<span class="hl">calidad de vida</span> <span style="color:#d0262f">❤</span>')}</div>`, { left: "0", top: "580px" });
+const c2 = add(`<div class="ttl" style="font-size:52px;color:#d0262f">${Ln("No esperes a que afecte")}${Ln("tu día a día.")}</div>`, { left: "0", top: "830px" });
+const c3 = add(`<div class="body" style="font-size:46px;width:880px">Consultá con un profesional y <b>realizá tu control auditivo.</b></div>`, { left: "100px", top: "1030px" });
+const logoCard = add(`<img src="img/logo-color.png" alt="RF Centro Audiológico Integral"/>`, {}, "el logoCard");
+
+function render(t) {
+  $("wave").style.strokeDashoffset = 1 - inOutCubic(P(t, 0.3, 1.8));
+  $("rings").setAttribute("transform", `rotate(${t * 0.8} 1180 1500)`);
+  vis($("logo"), t, 0.2, S[4] - 0.2, { dy: 20 });
+
+  /* S1: waves and volume fade out as "escuchás menos" */
+  vis(ear, t, 0.15, S[1] - 0.4, { dy: 0, s0: 0.5, back: 1.8 });
+  ear.querySelectorAll(".sw").forEach((w, i) => {
+    const on = P(t, 0.4 + i * 0.15, 0.3), off = P(t, 2.0 + (2 - i) * 0.45, 0.4);
+    w.style.opacity = on * (1 - off) * (0.55 + 0.45 * Math.sin(t * 6 - i));
+  });
+  vis(vol, t, 0.5, S[1] - 0.4, { dy: 20 });
+  vol.querySelectorAll("i").forEach((b, i) => { const off = P(t, 1.8 + (4 - i) * 0.3, 0.3); b.style.opacity = 1 - 0.85 * off; b.style.transform = `scaleY(${1 - 0.6 * off})`; b.style.transformOrigin = "50% 100%"; });
+  lines(h1, t, 0.4, S[1] - 0.4, 0.14);
+  const m = P(t, 2.4, 1.2); $("menos").style.transform = `scale(${1 - 0.22 * inOutCubic(m)})`; $("menos").style.opacity = 1 - 0.35 * m;
+
+  /* S2 */
+  const t2 = S[1];
+  lines(h2, t, t2 + 0.1, S[2] - 0.4);
+  cards.forEach((c, i) => {
+    const s = t2 + 0.9 + i * 2.0;
+    vis(c, t, s, S[2] - 0.4, { dy: 0, dx: -120, back: 1.3, dur: 0.6 });
+    const u = t - s;
+    if (i === 0) c.querySelector(".b2").setAttribute("transform", `translate(0 ${Math.sin(u * 6) * 0.6})`);
+    if (i === 1) c.querySelectorAll(".vb rect").forEach((r, k) => (r.style.opacity = u * 3 % 4 > k ? 1 : 0.15));
+    if (i === 2) c.querySelector(".nz").style.opacity = 0.3 + 0.7 * Math.abs(Math.sin(u * 8));
+    if (i === 3) c.querySelector(".qm").setAttribute("transform", `rotate(${Math.sin(u * 5) * 12} 19 6)`);
+    c.querySelector(".ic").style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * P(t, s + 0.3, 0.4))})`;
+  });
+
+  /* S3 */
+  const t3 = S[2];
+  lines(h3, t, t3 + 0.1, S[3] - 0.4, 0.12);
+  vis(chart, t, t3 + 0.7, S[3] - 0.4, { dy: 60, s0: 0.95 });
+  const dp = inOutCubic(P(t, t3 + 1.2, 3.2));
+  const decl = $("decl"); decl.style.strokeDashoffset = 1 - dp;
+  const pt = decl.getPointAtLength(decl.getTotalLength() * dp); $("dot").setAttribute("cx", pt.x); $("dot").setAttribute("cy", pt.y);
+  $("dot").setAttribute("opacity", t > t3 + 1.2 ? 1 : 0);
+  vis(b3, t, t3 + 1.8, S[3] - 0.4, { dy: 30 });
+
+  /* S4 */
+  const t4 = S[3];
+  vis(aud, t, t4 + 0.1, S[4] - 0.4, { dy: 60, s0: 0.95 });
+  aud.querySelectorAll(".po").forEach((p, i) => { const a = outBack(P(t, t4 + 0.8 + i * 0.28, 0.35), 2.5); p.setAttribute("r", 14 * a); });
+  aud.querySelectorAll(".px").forEach((p, i) => { const a = outBack(P(t, t4 + 2.6 + i * 0.28, 0.35), 2.5); p.setAttribute("transform", `translate(${ax(i)} ${ay(OI[i])}) scale(${a})`); });
+  $("lineOD").style.strokeDashoffset = 1 - inOutCubic(P(t, t4 + 0.8, 1.7));
+  $("lineOI").style.strokeDashoffset = 1 - inOutCubic(P(t, t4 + 2.6, 1.7));
+  vis(b4, t, t4 + 1.4, S[4] - 0.4, { dy: 30 });
+
+  /* S5 */
+  const t5 = S[4];
+  vis(heart, t, t5 + 0.1, 99, { dy: 0, s0: 0.3, back: 2.2 });
+  heart.style.transform += ` scale(${1 + 0.08 * Math.max(0, Math.sin((t - t5) * 6)) * (t > t5 + 0.8 ? 1 : 0)})`;
+  lines(c1, t, t5 + 0.5, 99, 0.16);
+  lines(c2, t, t5 + 1.9, 99, 0.14);
+  vis(c3, t, t5 + 3.0, 99, { dy: 30 });
+  vis(logoCard, t, t5 + 4.0, 99, { dy: 60, s0: 0.9, back: 1.4 });
+}
+
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920, 1); $("stage").style.transform = s < 1 ? `scale(${s})` : ""; }
+window.addEventListener("load", () => {
+  document.fonts.ready.then(() => {
+    window.tl = { seek: render, duration: DURATION };
+    render(0); fit(); addEventListener("resize", fit);
+    const q = new URLSearchParams(location.search);
+    if (!q.has("render")) { const st = performance.now(); const loop = () => { render(((performance.now() - st) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+  });
+});
+</script>
+</body>
+</html>

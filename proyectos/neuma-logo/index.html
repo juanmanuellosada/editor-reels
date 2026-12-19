@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>NEÜMA — logo animation</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  .stage { position: relative; overflow: hidden; transform-origin: 0 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 48%, #24402a 0%, #1f3521 55%, #1a2e1c 100%); }
+  .stage svg { position: absolute; left: 0; top: 0; }
+  .grain { position: absolute; inset: 0; opacity: 0.07; mix-blend-mode: overlay; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <svg id="svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0"/></filter>
+      <mask id="mk-n" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><path id="p-n" d="M332 700 L332 566 C332 554 339 549 351 549 L372 549 C396 549 411 567 411 596 L411 700"/></mask>
+      <mask id="mk-eu" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><path id="p-eu" d="M509 656 C512 624 509 588 501 567 C495 553 487 549 478 549 C464 549 456 566 456 588 C455 628 482 680 527 681 C566 682 588 651 588 612 L588 578"/></mask>
+      <mask id="mk-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><path id="p-m" d="M633 700 L633 586 C633 561 650 549 671 549 C695 549 711 568 711 596 L711 700 L711 596 C711 568 728 549 751 549 C775 549 790 566 790 591 L790 700"/></mask>
+      <mask id="mk-a" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254"><path id="p-a" d="M835 700 L835 601 C835 568 855 549 880 549 C905 549 924 568 924 601 L924 700"/><path id="p-a2" d="M836 631 L923 631"/></mask>
+    </defs>
+    <g id="world">
+      <g id="logo">
+        <image href="parts/n.png" x="311" y="529" width="121" height="168" mask="url(#mk-n)"/>
+        <image href="parts/eu.png" x="438" y="530" width="168" height="170" mask="url(#mk-eu)"/>
+        <image href="parts/m.png" x="614" y="530" width="196" height="167" mask="url(#mk-m)"/>
+        <image href="parts/a.png" x="816" y="530" width="127" height="167" mask="url(#mk-a)"/>
+        <g id="d1"><image href="parts/d1.png" x="542" y="534" width="35" height="35"/></g>
+        <g id="d2"><image href="parts/d2.png" x="576" y="539" width="35" height="35"/></g>
+        <circle id="tip" r="7" fill="#eef7b8"/>
+      </g>
+    </g>
+    <rect class="grain" id="grainRect" filter="url(#noise)" />
+  </svg>
+</div>
+<script>
+/* render(t) is a pure function of time; render.mjs seeks it frame by frame.
+   Story: the wordmark is written in one pen line (n → e+u → M → A), the two dots drop in
+   like eyes, the face hops happily and blinks. */
+const q = new URLSearchParams(location.search);
+const FMT = q.get("fmt") === "916" ? "916" : "11";
+const W = 1080, H = FMT === "916" ? 1920 : 1080;
+const DURATION = 6.0;
+const $ = (s) => document.getElementById(s);
+const stage = $("stage"); stage.style.width = W + "px"; stage.style.height = H + "px";
+const svg = $("svg");
+const VW = 1254, VH = H * VW / W;
+svg.setAttribute("width", W); svg.setAttribute("height", H);
+svg.setAttribute("viewBox", `0 ${627 - VH / 2} ${VW} ${VH}`);
+Object.entries({ x: 0, y: 627 - VH / 2, width: VW, height: VH }).forEach(([k, v]) => $("grainRect").setAttribute(k, v));
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const inOutSine = (p) => -(Math.cos(Math.PI * p) - 1) / 2;
+const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const inQuad = (p) => p * p;
+const squash = (t, ti, amt) => { const u = t - ti; if (u < 0 || u > 0.7) return 0; return amt * Math.exp(-7 * u) * Math.cos(u * 20); };
+
+const STROKES = [
+  { id: "p-n", t0: 0.35, d: 0.62 },
+  { id: "p-eu", t0: 0.9, d: 0.95 },
+  { id: "p-m", t0: 1.72, d: 0.82 },
+  { id: "p-a", t0: 2.4, d: 0.6 },
+  { id: "p-a2", t0: 2.95, d: 0.22 },
+];
+STROKES.forEach((s) => {
+  const p = $(s.id);
+  s.el = p; s.len = p.getTotalLength();
+  Object.entries({ fill: "none", stroke: "#fff", "stroke-width": s.id === "p-eu" ? 62 : 50, "stroke-linecap": "round", "stroke-linejoin": "round" }).forEach(([k, v]) => p.setAttribute(k, v));
+  p.style.strokeDasharray = `${s.len} ${s.len + 10}`;
+});
+
+// dot (eye) centers
+const D = [{ el: $("d1"), cx: 559.5, cy: 551.5, t: 3.2 }, { el: $("d2"), cx: 593.5, cy: 556.5, t: 3.32 }];
+
+function render(t) {
+  // pen strokes
+  let tip = null;
+  STROKES.forEach((s) => {
+    const raw = prog(t, s.t0, s.d);
+    const p = inOutSine(raw);
+    s.el.style.strokeDashoffset = s.len * (1 - p);
+    if (raw > 0 && raw < 1) { const pt = s.el.getPointAtLength(s.len * p); tip = pt; }
+  });
+  const tipEl = $("tip");
+  if (tip) { tipEl.setAttribute("cx", tip.x); tipEl.setAttribute("cy", tip.y); tipEl.setAttribute("opacity", 0.9); }
+  else tipEl.setAttribute("opacity", 0);
+
+  // eyes drop in with gravity and squash
+  D.forEach((d, i) => {
+    const fall = 0.42, t0 = d.t - fall;
+    const p = prog(t, t0, fall);
+    let y = t < t0 ? -999 : lerp(-260, 0, inQuad(p));
+    const u = t - d.t;
+    if (u > 0 && u < 0.3) y = -38 * 4 * (u / 0.3) * (1 - u / 0.3);         // little rebound
+    let k = squash(t, d.t, 0.45) + squash(t, d.t + 0.3, 0.22);
+    // happy hop: eyes lag slightly behind the word
+    const hop = hopY(t - 0.06 - i * 0.03) - hopY(t);
+    // blink at 4.55, wink (left eye) at 5.25
+    const bl = blink(t, 4.55) * (i === 0 ? 1 : 1);
+    const wk = i === 0 ? blink(t, 5.25) : 0;
+    const sy = (1 - k) * (1 - Math.max(bl, wk) * 0.85), sx = 1 + k;
+    d.el.setAttribute("transform", `translate(${d.cx} ${d.cy + y + hop}) scale(${sx} ${sy}) translate(${-d.cx} ${-d.cy})`);
+    d.el.style.opacity = t < t0 ? 0 : 1;
+  });
+
+  // whole wordmark: happy hop + slow push-in
+  const hop = hopY(t);
+  const ks = squash(t, 3.95, 0.05);
+  const push = lerp(0.96, 1.03, inOutCubic(prog(t, 0, DURATION)));
+  $("logo").setAttribute("transform", `translate(627 697) scale(${push * (1 + ks)} ${push * (1 - ks)}) translate(-627 ${-697 + hop})`);
+}
+function hopY(t) { const p = prog(t, 3.65, 0.3); return -30 * 4 * p * (1 - p); }
+function blink(t, t0) { const p = prog(t, t0, 0.2); return Math.sin(Math.PI * p); }
+
+function fit() { const s = Math.min(innerWidth / W, innerHeight / H, 1); stage.style.transform = s < 1 ? `scale(${s})` : ""; }
+window.addEventListener("load", () => {
+  window.tl = { seek: render, duration: DURATION };
+  render(0); fit(); addEventListener("resize", fit);
+  if (!q.has("render")) { const st = performance.now(); const loop = () => { render(((performance.now() - st) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Rompiendo Límites — logo animation</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0;
+    background: radial-gradient(ellipse 75% 45% at 50% 47%, #1b1b1b 0%, #121212 60%, #0d0d0d 100%); }
+  .cam { position: absolute; inset: 0; }
+  .logo { position: absolute; width: 1105px; height: 220px; transform-origin: 0 0; }
+  .logo img { position: absolute; display: block; will-change: transform; }
+  svg { position: absolute; overflow: visible; }
+  .trail { fill: none; stroke: #fff; stroke-linecap: round; }
+  .ball { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #d4ff9a 0%, #a3f54a 45%, #7fd622 100%);
+    box-shadow: 0 0 30px rgba(150, 240, 60, 0.45); }
+  .ring { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 5px solid #a3f54a; box-sizing: border-box; opacity: 0; }
+  .flash { position: absolute; inset: 0; background: radial-gradient(ellipse at 25% 50%, rgba(190,255,120,0.55), rgba(255,255,255,0.08) 70%); opacity: 0; }
+  .spark { position: absolute; width: 14px; height: 4px; margin: -2px 0 0 -7px; border-radius: 2px; background: #c8ff8a; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="cam" id="cam">
+    <div class="flash" id="flash"></div>
+    <svg id="stageSvg" width="1080" height="1920" style="left:0;top:0"><path id="ballTrail" class="trail" stroke-width="4" stroke-opacity="0.55"/><path id="exitTrail" class="trail" stroke-width="4" stroke-opacity="0.55"/></svg>
+    <div class="logo" id="logo">
+      <svg id="logoSvg" width="1105" height="220" style="left:0;top:0"></svg>
+    </div>
+    <div class="ring" id="ring"></div>
+    <div class="ball" id="ball"></div>
+  </div>
+</div>
+<script>
+/* Procedural animation: render(t) is a pure function of time, so render.mjs can seek frame by frame.
+   Style follows the reference: a ball bounces in with a line trail, bursts into letters that hop in
+   on arcs and land with squash & stretch, the rest of the logo drops in, then everything collapses
+   back into the ball, which bounces away. */
+const META = {"bar":{"x":298,"y":-4,"w":17,"h":210},"mono":{"x":-4,"y":7,"w":278,"h":234},"r0":{"x":348,"y":11,"w":92,"h":73},"r1":{"x":435,"y":11,"w":92,"h":73},"r2":{"x":522,"y":11,"w":104,"h":73},"r3":{"x":619,"y":11,"w":92,"h":73},"r4":{"x":708,"y":11,"w":43,"h":73},"r5":{"x":749,"y":11,"w":87,"h":73},"r6":{"x":828,"y":11,"w":100,"h":73},"r7":{"x":920,"y":11,"w":93,"h":73},"r8":{"x":1010,"y":11,"w":91,"h":73},"l0":{"x":349,"y":120,"w":60,"h":92},"l1":{"x":456,"y":120,"w":45,"h":92},"l2":{"x":529,"y":120,"w":121,"h":92},"l3":{"x":693,"y":120,"w":46,"h":92},"l4":{"x":782,"y":120,"w":77,"h":92},"l5":{"x":887,"y":120,"w":75,"h":92},"l6":{"x":998,"y":119,"w":83,"h":94}};
+const DURATION = 8.2;
+const S = 0.88, CX = 540, CY = 900;                 // logo scale and on-stage center
+const LCX = 548.5, LCY = 104;                        // logo-local center
+const LEFT = CX - LCX * S, TOP = CY - LCY * S;
+const FLOOR = 1080;                                  // stage y of the ball's floor
+const $ = (s) => document.getElementById(s);
+const logo = $("logo");
+logo.style.left = LEFT + "px"; logo.style.top = TOP + "px"; logo.style.transform = `scale(${S})`;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const inQuad = (p) => p * p;
+const outQuad = (p) => 1 - (1 - p) * (1 - p);
+const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const inBack = (p) => 2.4 * p * p * p - 1.4 * p * p;
+const outBack = (p) => 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2);
+const outElastic = (p) => (p === 0 || p === 1 ? p : Math.pow(2, -10 * p) * Math.sin((p * 10 - 0.75) * (2 * Math.PI) / 3) + 1);
+// damped squash after an impact at time ti: returns k (positive = squashed)
+const squash = (t, ti, amt = 0.38) => { const u = t - ti; if (u < 0 || u > 0.6) return 0; return amt * Math.exp(-7.5 * u) * Math.cos(u * 21); };
+const arc = (p, x0, y0, x1, y1, h) => [lerp(x0, x1, p), lerp(y0, y1, p) - 4 * h * p * (1 - p)];
+
+/* ---------- pieces ---------- */
+const pieces = {};
+for (const [k, m] of Object.entries(META)) {
+  const im = document.createElement("img");
+  im.src = `parts/${k}.png`;
+  Object.assign(im.style, { left: m.x + "px", top: m.y + "px", width: m.w + "px", height: m.h + "px" });
+  logo.appendChild(im);
+  pieces[k] = im;
+}
+const R = [...Array(9)].map((_, i) => "r" + i), L = [...Array(7)].map((_, i) => "l" + i);
+const NS = "http://www.w3.org/2000/svg";
+const arcs = R.map(() => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", "trail"); p.setAttribute("stroke-width", "3"); $("logoSvg").appendChild(p); return p; });
+const sparks = [...Array(10)].map(() => { const s = document.createElement("div"); s.className = "spark"; $("cam").appendChild(s); return s; });
+
+// stage <-> logo-local coordinates
+const toLocal = (x, y) => [(x - LEFT) / S, (y - TOP) / S];
+const toStage = (x, y) => [LEFT + x * S, TOP + y * S];
+
+/* ---------- ball path (stage coords) ---------- */
+const BURST = [540, 470], T_BURST = 1.72;
+function ballIntro(t) {
+  // returns [x, y, impactTimes] or null
+  if (t < 0.15) return null;
+  if (t < 0.7) { const p = (t - 0.15) / 0.55; return arc(p, -80, 1320, 330, FLOOR, 430); }
+  if (t < 1.04) { const p = (t - 0.7) / 0.34; return arc(p, 330, FLOOR, 545, FLOOR, 190); }
+  if (t < 1.27) { const p = (t - 1.04) / 0.23; return arc(p, 545, FLOOR, 690, FLOOR, 75); }
+  if (t <= T_BURST) { const p = (t - 1.27) / (T_BURST - 1.27); return [lerp(690, BURST[0], outQuad(p)), lerp(FLOOR, BURST[1], outQuad(p))]; }
+  return null;
+}
+const C_OUT = toStage(LCX, LCY), T_REFORM = 7.0;
+function ballOutro(t) {
+  if (t < T_REFORM) return null;
+  const fy = C_OUT[1];
+  if (t < 7.3) { const p = (t - T_REFORM) / 0.3; return arc(p, C_OUT[0], fy, 700, fy, 150); }
+  if (t < 7.55) { const p = (t - 7.3) / 0.25; return arc(p, 700, fy, 830, fy, 80); }
+  if (t < 8.0) { const p = (t - 7.55) / 0.45; return arc(p, 830, fy, 1180, fy - 60, 260); }
+  return null;
+}
+const ballImpacts = [0.7, 1.04, 1.27], outImpacts = [7.3, 7.55];
+
+function trailPath(fn, t, len = 0.32, n = 16) {
+  let d = "";
+  for (let i = 0; i <= n; i++) {
+    const tt = t - len + (len * i) / n;
+    const q = fn(tt);
+    if (!q) continue;
+    d += (d ? " L " : "M ") + q[0].toFixed(1) + " " + q[1].toFixed(1);
+  }
+  return d;
+}
+
+/* ---------- render ---------- */
+function render(t) {
+  // camera shake on the bolt impact
+  const sh = t > 3.05 && t < 3.45 ? Math.exp(-12 * (t - 3.05)) * 14 : 0;
+  const breathe = 1 + 0.025 * inOutCubic(prog(t, 4.2, 2.3));
+  $("cam").style.transform = `translate(${(sh * Math.sin(t * 90)).toFixed(2)}px, ${(sh * Math.cos(t * 70)).toFixed(2)}px) scale(${breathe})`;
+  $("cam").style.transformOrigin = `${CX}px ${CY}px`;
+
+  /* ball */
+  const ball = $("ball"), ring = $("ring");
+  let bp = ballIntro(t) || ballOutro(t);
+  let bScale = 1;
+  if (!ballIntro(t) && t >= T_BURST && t < T_BURST + 0.12) { bp = BURST; bScale = 1 + (t - T_BURST) * 5; }
+  if (bp) {
+    let k = 0; for (const ti of [...ballImpacts, ...outImpacts]) k += squash(t, ti, 0.5);
+    // stretch just before each impact
+    for (const ti of [...ballImpacts, ...outImpacts]) { const u = ti - t; if (u > 0 && u < 0.07) k -= 0.25 * (1 - u / 0.07); }
+    const appear = t >= T_REFORM ? outBack(prog(t, T_REFORM, 0.18)) : 1;
+    const fade = t >= T_BURST && t < T_REFORM ? 1 - prog(t, T_BURST, 0.12) : 1;
+    const isFloor = Math.abs(bp[1] - FLOOR) < 2 || (t >= T_REFORM && Math.abs(bp[1] - C_OUT[1]) < 2);
+    ball.style.opacity = fade;
+    ball.style.left = bp[0] + "px"; ball.style.top = bp[1] + "px";
+    ball.style.transformOrigin = isFloor ? "50% 100%" : "50% 50%";
+    ball.style.transform = `translateY(${isFloor ? -28 : 0}px) scale(${bScale * appear * (1 + k)}, ${bScale * appear * (1 - k)})`;
+  } else ball.style.opacity = 0;
+
+  // burst ring + sparks
+  const rp = prog(t, T_BURST, 0.45);
+  ring.style.left = BURST[0] + "px"; ring.style.top = BURST[1] + "px";
+  ring.style.opacity = rp > 0 && rp < 1 ? (1 - rp) : 0;
+  ring.style.transform = `scale(${1 + outCubic(rp) * 5})`;
+  sparks.forEach((s, i) => {
+    const a = (i / sparks.length) * Math.PI * 2 + 0.3;
+    const p = prog(t, T_BURST, 0.5);
+    const r = 40 + outCubic(p) * 190;
+    s.style.opacity = p > 0 && p < 1 ? 1 - p : 0;
+    s.style.left = BURST[0] + Math.cos(a) * r + "px"; s.style.top = BURST[1] + Math.sin(a) * r + "px";
+    s.style.transform = `rotate(${a}rad) scaleX(${1.6 - p})`;
+  });
+
+  $("ballTrail").setAttribute("d", t < T_BURST + 0.2 ? trailPath(ballIntro, Math.min(t, T_BURST)) : "");
+  $("ballTrail").style.opacity = 1 - prog(t, T_BURST - 0.1, 0.25);
+  $("exitTrail").setAttribute("d", t >= T_REFORM ? trailPath(ballOutro, Math.min(t, 8.0)) : "");
+  $("exitTrail").style.opacity = 1 - prog(t, 7.95, 0.2);
+
+  /* ROMPIENDO: burst out of the ball and hop into place */
+  const B = toLocal(...BURST);
+  R.forEach((k, i) => {
+    const m = META[k], el = pieces[k];
+    const t0 = T_BURST + 0.04 + i * 0.075, dur = 0.58;
+    const p = prog(t, t0, dur);
+    const h = 150 + (i % 3) * 70;
+    const sx = B[0] - (m.x + m.w / 2), sy = B[1] - (m.y + m.h / 2);   // start offset (centered on the ball)
+    const [ox, oy] = arc(p, sx, sy, 0, 0, h);
+    const spin = (i % 2 ? -1 : 1) * (200 + i * 25) * (1 - outCubic(p));
+    const grow = lerp(0.25, 1, outCubic(clamp(p / 0.45)));
+    const k2 = squash(t, t0 + dur, 0.34);
+    let out = outro(t, k, m);
+    el.style.opacity = t < t0 ? 0 : out.o;
+    el.style.transformOrigin = "50% 100%";
+    el.style.transform = `translate(${ox + out.x}px, ${oy + out.y}px) rotate(${spin + out.r}deg) scale(${grow * (1 + k2) * out.s}, ${grow * (1 - k2) * out.s})`;
+    // arc trail drawn as the letter travels, then fades
+    const cx0 = m.x + m.w / 2, cy0 = m.y + m.h;
+    const ax = cx0 + sx, ay = cy0 + sy, bx = cx0, by = cy0;
+    const qx = (ax + bx) / 2, qy = (ay + by) / 2 - 2 * h;
+    const pa = arcs[i];
+    pa.setAttribute("d", `M ${ax} ${ay} Q ${qx} ${qy} ${bx} ${by}`);
+    pa.setAttribute("pathLength", "1");
+    pa.style.strokeDasharray = "1"; pa.style.strokeDashoffset = 1 - p;
+    pa.style.opacity = t < t0 ? 0 : 0.5 * (1 - prog(t, t0 + dur, 0.3));
+  });
+
+  /* divider bar shoots down */
+  {
+    const t0 = 2.75, p = prog(t, t0, 0.45), el = pieces.bar, out = outro(t, "bar", META.bar);
+    el.style.transformOrigin = "50% 0%";
+    el.style.opacity = t < t0 ? 0 : out.o;
+    el.style.transform = `translate(${out.x}px, ${lerp(-140, 0, outBack(p)) + out.y}px) rotate(${out.r}deg) scale(${out.s}, ${outBack(p) * out.s})`;
+  }
+
+  /* monogram: lightning strike */
+  {
+    const t0 = 3.05, p = prog(t, t0, 0.8), el = pieces.mono, out = outro(t, "mono", META.mono);
+    const s = t < t0 ? 0 : outElastic(p);
+    el.style.transformOrigin = "50% 55%";
+    el.style.opacity = t < t0 ? 0 : out.o;
+    const glow = 18 * Math.sin(Math.PI * prog(t, 4.5, 1.1));
+    el.style.filter = `drop-shadow(0 0 ${Math.max(0, glow).toFixed(1)}px rgba(160,245,74,0.8))`;
+    el.style.transform = `translate(${out.x}px, ${out.y}px) rotate(${lerp(-18, 0, outCubic(p)) + out.r}deg) scale(${s * out.s})`;
+    $("flash").style.opacity = t >= t0 && t < t0 + 0.25 ? (1 - (t - t0) / 0.25) * (Math.floor((t - t0) * 30) % 2 ? 0.2 : 0.45) : 0;
+  }
+
+  /* LIMITES: drop in from above with gravity, squash, small rebound */
+  L.forEach((k, i) => {
+    const m = META[k], el = pieces[k], out = outro(t, k, m);
+    const t0 = 3.4 + i * 0.085, fall = 0.36;
+    const p = prog(t, t0, fall);
+    let y = lerp(-620, 0, inQuad(p));
+    const u = t - (t0 + fall);
+    if (u > 0 && u < 0.26) y = -32 * 4 * (u / 0.26) * (1 - u / 0.26);    // little hop
+    const k2 = squash(t, t0 + fall, 0.32) + squash(t, t0 + fall + 0.26, 0.14);
+    const rot = (i % 2 ? 1 : -1) * 14 * (1 - p);
+    el.style.transformOrigin = "50% 100%";
+    el.style.opacity = t < t0 ? 0 : out.o;
+    el.style.transform = `translate(${out.x}px, ${y + out.y}px) rotate(${rot + out.r}deg) scale(${(1 + k2) * out.s}, ${(1 - k2) * out.s})`;
+  });
+}
+
+/* outro: every piece gets sucked into the center, where the ball re-forms */
+const ORDER = ["l6", "r8", "l5", "r7", "r6", "l4", "r5", "l3", "r4", "r3", "l2", "r2", "l1", "r1", "l0", "r0", "bar", "mono"];
+function outro(t, k, m) {
+  const i = ORDER.indexOf(k);
+  const t0 = 6.35 + i * 0.03, p = prog(t, t0, 0.42), e = inBack(p);
+  const dx = LCX - (m.x + m.w / 2), dy = LCY - (m.y + m.h);
+  return { x: dx * e, y: dy * e, r: (i % 2 ? 1 : -1) * 220 * e, s: 1 - 0.9 * clamp(e), o: p >= 1 ? 0 : 1 };
+}
+
+function fitStage() {
+  const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920, 1);
+  $("stage").style.transform = s < 1 ? `scale(${s})` : "";
+}
+
+window.addEventListener("load", () => {
+  window.tl = { seek: (t) => render(t), duration: DURATION };
+  render(0);
+  fitStage();
+  window.addEventListener("resize", fitStage);
+  const q = new URLSearchParams(location.search);
+  if (!q.has("render")) {
+    const start = performance.now();
+    const loop = () => { render(((performance.now() - start) / 1000) % DURATION); requestAnimationFrame(loop); };
+    loop();
+  }
+});
+</script>
+</body>
+</html>

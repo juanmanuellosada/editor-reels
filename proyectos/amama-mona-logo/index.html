@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>a mamá mona — logo animation</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  .stage { position: relative; overflow: hidden; transform-origin: 0 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, #c20a07 0%, #b80503 55%, #a80402 100%); }
+  .stage svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <svg id="svg" xmlns="http://www.w3.org/2000/svg">
+    <defs id="defs">
+      <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0"/></filter>
+    </defs>
+    <g id="logo"></g>
+    <rect id="grain" filter="url(#noise)" opacity="0.06" style="mix-blend-mode: overlay" />
+  </svg>
+</div>
+<script>
+/* render(t) is a pure function of time (render.mjs seeks it frame by frame).
+   Each script word is revealed by thresholding a precomputed "ink time" map (geodesic distance
+   along the letter shape from where the pen starts), so the cream flows through the letters
+   like piped icing. Then the heart draws itself, pops and beats, and BAKERY settles in. */
+const META = {"a": [329, 711, 104, 90], "mama": [445, 709, 389, 91], "tilde": [763, 675, 44, 38], "mona": [370, 800, 432, 108], "hout": [813, 794, 113, 121], "hin": [833, 814, 74, 80], "b0": [476, 950, 32, 40], "b1": [521, 950, 40, 40], "b2": [577, 950, 34, 40], "b3": [626, 950, 28, 40], "b4": [671, 950, 33, 40], "b5": [717, 950, 37, 40]};
+const q = new URLSearchParams(location.search);
+const FMT = q.get("fmt") === "916" ? "916" : "45";
+const W = 1080, H = FMT === "916" ? 1920 : 1350;
+const DURATION = 6.5;
+const VW = 1200, VH = H * VW / W, CY = 832;
+const $ = (s) => document.getElementById(s);
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+const stage = $("stage"); stage.style.width = W + "px"; stage.style.height = H + "px";
+const svg = $("svg"); svg.setAttribute("width", W); svg.setAttribute("height", H);
+svg.setAttribute("viewBox", `0 ${CY - VH / 2} ${VW} ${VH}`);
+Object.entries({ x: 0, y: CY - VH / 2, width: VW, height: VH }).forEach(([k, v]) => $("grain").setAttribute(k, v));
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const inOutSine = (p) => -(Math.cos(Math.PI * p) - 1) / 2;
+const inOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const outCubic = (p) => 1 - Math.pow(1 - p, 3);
+const outBack = (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+
+const defs = $("defs"), logo = $("logo");
+const K = 38; // softness of the ink front
+const INK = [
+  { id: "a", t0: 0.35, d: 0.34 },
+  { id: "mama", t0: 0.66, d: 1.05 },
+  { id: "tilde", t0: 1.74, d: 0.18 },
+  { id: "mona", t0: 1.98, d: 1.08 },
+  { id: "hout", t0: 3.08, d: 0.45 },
+];
+INK.forEach((w) => {
+  const [x, y, ww, hh] = META[w.id];
+  const f = mk("filter", { id: "f-" + w.id, filterUnits: "objectBoundingBox", x: 0, y: 0, width: 1, height: 1, "color-interpolation-filters": "sRGB" }, defs);
+  const ct = mk("feComponentTransfer", {}, f);
+  w.funcs = ["feFuncR", "feFuncG", "feFuncB"].map((n) => mk(n, { type: "linear", slope: -K, intercept: 0 }, ct));
+  const m = mk("mask", { id: "m-" + w.id, maskUnits: "userSpaceOnUse", x: x - 2, y: y - 2, width: ww + 4, height: hh + 4 }, defs);
+  mk("image", { href: `parts/${w.id}_map.png`, x, y, width: ww, height: hh, filter: `url(#f-${w.id})`, preserveAspectRatio: "none" }, m);
+  w.img = mk("image", { href: `parts/${w.id}.png`, x, y, width: ww, height: hh, mask: `url(#m-${w.id})` }, logo);
+});
+
+// heart fill (pops in), sprinkles, BAKERY letters
+const HC = [869, 856];
+const heartG = mk("g", {}, logo);
+logo.insertBefore(heartG, INK[4].img); // fill sits under the outline
+const [hx, hy, hw, hh] = META.hin;
+mk("image", { href: "parts/hin.png", x: hx, y: hy, width: hw, height: hh }, heartG);
+const sprinkleG = mk("g", {}, logo);
+const COLORS = ["#fdf7ec", "#ffd3cf", "#ffffff", "#ffe9a8"];
+const SPR = [...Array(12)].map((_, i) => {
+  const a = -Math.PI / 2 + (i / 12) * Math.PI * 2 + (i % 2 ? 0.18 : -0.1);
+  const r = 95 + (i % 3) * 22;
+  return { a, r, el: mk("rect", { width: 9, height: 26, rx: 4.5, fill: COLORS[i % 4] }, sprinkleG), rot: (i * 47) % 180 };
+});
+const B = ["b0", "b1", "b2", "b3", "b4", "b5"].map((k) => { const [x, y, w, h] = META[k]; return { x, y, w, h, el: mk("image", { href: `parts/${k}.png`, x, y, width: w, height: h }, logo) }; });
+const BCX = 615;
+
+function beat(t, t0, amt = 0.13) { const u = t - t0; if (u < 0 || u > 0.45) return 0; return amt * Math.sin(Math.PI * Math.min(1, u / 0.16)) * (u < 0.16 ? 1 : 0) + (u >= 0.16 ? amt * 0.55 * Math.sin(Math.PI * clamp((u - 0.18) / 0.16)) : 0); }
+
+function render(t) {
+  INK.forEach((w) => {
+    const p = inOutSine(prog(t, w.t0, w.d));
+    const D = p * 1.06;
+    const ic = K * D;
+    w.funcs.forEach((fn) => fn.setAttribute("intercept", ic.toFixed(4)));
+    w.img.style.opacity = t < w.t0 ? 0 : 1;
+  });
+
+  // heart: fill pops after the outline closes, then beats
+  const pp = prog(t, 3.42, 0.5);
+  let hs = t < 3.42 ? 0 : outBack(pp, 2.2);
+  hs += beat(t, 4.05) + beat(t, 5.55);
+  heartG.setAttribute("transform", `translate(${HC[0]} ${HC[1]}) scale(${Math.max(0.0001, hs)}) translate(${-HC[0]} ${-HC[1]})`);
+  // the outline beats with the fill
+  const ob = 1 + beat(t, 4.05) * 0.8 + beat(t, 5.55) * 0.8;
+  INK[4].img.setAttribute("transform", `translate(${HC[0]} ${HC[1]}) scale(${ob}) translate(${-HC[0]} ${-HC[1]})`);
+
+  // sprinkles burst on the first beat
+  SPR.forEach((s, i) => {
+    const p = prog(t, 4.02 + (i % 4) * 0.02, 0.75);
+    const r = lerp(30, s.r, outCubic(p));
+    const x = HC[0] + Math.cos(s.a) * r, y = HC[1] + Math.sin(s.a) * r + 30 * p * p;
+    s.el.setAttribute("transform", `translate(${x} ${y}) rotate(${s.rot + p * 160}) scale(${1 - 0.5 * p}) translate(-4.5 -13)`);
+    s.el.setAttribute("opacity", p > 0 && p < 1 ? (p < 0.15 ? p / 0.15 : 1 - Math.pow((p - 0.15) / 0.85, 2)) : 0);
+  });
+
+  // BAKERY: letters rise in and spread to their tracking
+  B.forEach((b, i) => {
+    const p = outCubic(prog(t, 3.75 + i * 0.075, 0.6));
+    const cx = b.x + b.w / 2;
+    const dx = (BCX - cx) * 0.45 * (1 - p);
+    b.el.setAttribute("transform", `translate(${dx} ${lerp(26, 0, p)})`);
+    b.el.setAttribute("opacity", p);
+  });
+
+  // whole logo: gentle settle + slow push
+  const s = lerp(0.965, 1.025, inOutCubic(prog(t, 0, DURATION)));
+  const fy = Math.sin(t * 1.6) * 3 * prog(t, 4.6, 0.8);
+  logo.setAttribute("transform", `translate(627 ${CY}) scale(${s}) translate(-627 ${-CY + fy})`);
+}
+
+function fit() { const s = Math.min(innerWidth / W, innerHeight / H, 1); stage.style.transform = s < 1 ? `scale(${s})` : ""; }
+window.addEventListener("load", () => {
+  window.tl = { seek: render, duration: DURATION };
+  render(0); fit(); addEventListener("resize", fit);
+  if (!q.has("render")) { const st = performance.now(); const loop = () => { render(((performance.now() - st) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+});
+</script>
+</body>
+</html>

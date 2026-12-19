@@ -1,0 +1,10 @@
+node_modules/
+salidas/*
+!salidas/.gitkeep
+**/out/
+herramientas/bin/
+herramientas/whisper/ggml-base.bin
+herramientas/lote/trabajo/
+herramientas/remotion/public/lote_*.mp4
+*.mov
+.DS_Store
