@@ -93,6 +93,7 @@ Las notas técnicas que conviene recordar están en la sección "Detalles técni
   - Remotion usa los SVG de Twemoji en `herramientas/remotion/public/emoji/<codepoint>.svg`.
   - En las páginas HTML probá antes con un cuadro de control: si salen cuadrados, usá SVG o íconos de línea.
 - **Renders largos**: partilos en tramos en paralelo (`armar.sh` lo hace). Al unir, verificá que el total de cuadros coincida.
+- **Logos recoloreables con `mask-image`**: desde `file://` Chrome bloquea las máscaras por CORS; meté los PNG como data URI en un `.js` (ver `marlo-hacemos/img/masks.js`).
 - **SVG con `feGaussianBlur` + umbral alfa + erosión** da contornos "gooey" que se fusionan (ver `rl-pills`).
 - **Tinta manuscrita**: mapa de distancia geodésica (`skimage.graph.MCP_Geometric`) desde el inicio del trazo + `feComponentTransfer` como umbral (ver `amama-mona-logo`).
 - **Fuentes**: se bajan con `npm pack @fontsource/<familia>` y se copian los `.woff2` a la carpeta `fnt/` del proyecto.
@@ -109,6 +110,7 @@ Las notas técnicas que conviene recordar están en la sección "Detalles técni
 
 | Fecha | Cliente | Trabajo | Proyecto |
 |---|---|---|---|
+| 2026-12-22 | Marlo | Reel animado "Hacemos... Diseño / Estrategia / Web / Edición / Meta Ads" + ráfaga del isotipo m + cierre @marlocomunica (Archivo Narrow) | `proyectos/marlo-hacemos` |
 | 2026-12-18 | Belén Roo | "Plan de pago antes de julio" rehecho con fondo beige (texto oscuro, cajas negras en vez de blancas) | `proyectos/belen-plan-de-pago-beige` |
 | 2026-12-18 | Belén Roo | "Motivos de exclusión" rehecho con fondo todo celeste (sin rosa; dos tonos de celeste para las transiciones) | `proyectos/belen-motivos-celeste` |
 | 2026-12-18 | Belén Roo | Reel animado "Plan de pago antes de julio" (calendario 30/06/2027, pausa de juicios/embargos, deuda con intereses, cierre WhatsApp) | `proyectos/belen-plan-de-pago` |

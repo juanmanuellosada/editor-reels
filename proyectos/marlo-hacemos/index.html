@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Marlo comunica — Hacemos...</title>
+<style>
+@font-face { font-family: "AN"; font-weight: 400; src: url(fnt/archivo-narrow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "AN"; font-weight: 700; src: url(fnt/archivo-narrow-latin-700-normal.woff2) format("woff2"); }
+:root { --or:#fa5c04; --or2:#fc8c4c; --red:#ff4b00; --br:#371a09; --pe:#ffc986; --cr:#faf0e7; }
+html, body { margin:0; background:#111; }
+.stage { position:relative; width:1080px; height:1920px; overflow:hidden; transform-origin:0 0; font-family:"AN", sans-serif; }
+.bg { position:absolute; inset:0; }
+.line { position:absolute; left:0; top:0; white-space:nowrap; font-size:104px; line-height:1; letter-spacing:-0.005em; }
+.line .h { font-weight:400; }
+.line .w { font-weight:700; display:inline-block; }
+.logo { position:absolute; left:50%; top:50%; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
+.shape { position:absolute; border-radius:50%; }
+.at { position:absolute; left:0; top:0; white-space:nowrap; font-weight:700; font-size:110px; line-height:1; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bg" id="bg"></div>
+  <div class="shape" id="sh1"></div>
+  <div class="shape" id="sh2"></div>
+  <div class="logo" id="logo"></div>
+  <div class="line" id="line"><span class="h" id="hac">Hacemos...</span><span class="w" id="word"></span></div>
+  <div class="shape" id="circ"></div>
+  <div class="at" id="at"></div>
+</div>
+<script src="img/masks.js"></script>
+<script>
+const DURATION = 13.0;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, d) => clamp((t - a) / d);
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const inOutCubic = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const outBack = (x, s = 1.7) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+const C = { or:"#fa5c04", or2:"#fc8c4c", red:"#ff4b00", br:"#371a09", pe:"#ffc986", cr:"#faf0e7" };
+
+/* ---------- 1. Hacemos... + palabras ---------- */
+const T0 = 0.8, DW = 1.1;
+const WORDS = [
+  ["Diseño",     C.pe,  C.br, C.br],
+  ["Estrategia", C.or,  C.cr, C.cr],
+  ["Web",        C.cr,  C.br, C.or],
+  ["Edición",    C.br,  C.pe, C.pe],
+  ["Meta Ads",   C.red, C.cr, C.cr],
+];
+const T_LOGO = T0 + WORDS.length * DW;          // 6.3
+/* ---------- 2. ráfaga del logo ---------- */
+const FL = [ // [fondo, logo, forma, colorForma, imagen]
+  [C.cr, C.or,  0, null, "m"], [C.br, C.pe, 1, C.or, "m"], [C.pe, C.br, 0, null, "m"], [C.or, C.cr, 2, C.red, "m"],
+  [C.br, C.or2, 0, null, "m"], [C.cr, C.br, 1, C.pe, "m"], [C.red, C.pe, 0, null, "m"], [C.pe, C.or, 2, C.cr, "m"],
+  [C.or, C.br,  1, C.pe, "m"], [C.br, C.cr, 0, null, "m"],
+];
+const DF = 0.24, T_FULL = T_LOGO + FL.length * DF;   // 8.7
+const T_AT = T_FULL + 1.1;                            // 9.8
+const HANDLE = "@marlocomunica";
+
+const W = [];  // anchos medidos
+function measure() {
+  const l = $("line"), w = $("word");
+  w.textContent = ""; W.hac = l.offsetWidth;
+  WORDS.forEach((x, i) => { w.textContent = x[0]; W[i] = l.offsetWidth; });
+}
+
+function setLogo(img, color, h) {
+  const el = $("logo");
+  const ar = img === "m" ? 900 / 584 : 1400 / 447;
+  el.style.display = "block";
+  el.style.width = h * ar + "px"; el.style.height = h + "px";
+  el.style.marginLeft = -h * ar / 2 + "px"; el.style.marginTop = -h / 2 + "px";
+  const u = `url(${MASK[img === "m" ? "m" : "apilado"]})`;
+  el.style.webkitMaskImage = u; el.style.maskImage = u;
+  el.style.background = color;
+}
+
+function render(t) {
+  const line = $("line"), word = $("word"), logo = $("logo"), sh1 = $("sh1"), sh2 = $("sh2"), circ = $("circ"), at = $("at");
+  logo.style.display = "none"; sh1.style.display = sh2.style.display = "none"; circ.style.display = "none"; at.style.display = "none";
+  line.style.display = "none"; logo.style.transform = "";
+
+  if (t < T_LOGO) {
+    /* ===== Hacemos... ===== */
+    line.style.display = "block";
+    let i = Math.floor((t - T0) / DW);
+    let bg = C.br, fh = C.pe, fw = C.pe;
+    let wTarget = W.hac, wFrom = W.hac, k = 1, txt = "", wo = 0, blur = 0, dx = 0;
+    if (t < T0) {
+      // "Hacemos..." aparece
+      const a = outCubic(P(t, 0.05, 0.5));
+      line.style.opacity = a; line.style.filter = `blur(${(1 - a) * 10}px)`;
+    } else {
+      line.style.opacity = 1; line.style.filter = "";
+      const [w, b, h, c] = WORDS[i]; bg = b; fh = h; fw = c; txt = w;
+      const tl = t - T0 - i * DW;
+      k = outCubic(P(tl, 0, 0.38)); wFrom = W.hac; wTarget = W[i];
+      wo = P(tl, 0.02, 0.4); blur = (1 - outCubic(P(tl, 0, 0.42))) * 14; dx = (1 - outCubic(P(tl, 0, 0.45))) * 70;
+      // salida: la palabra se desvanece antes del corte
+      const out = P(tl, DW - 0.18, 0.18);
+      wo *= 1 - out; blur += out * 12;
+      if (out > 0) k = 1 - inOutCubic(out);
+    }
+    $("bg").style.background = bg;
+    $("hac").style.color = fh; word.style.color = fw;
+    word.textContent = txt;
+    word.style.opacity = wo; word.style.filter = `blur(${blur}px)`; word.style.transform = `translateX(${dx}px)`;
+    const wNow = wFrom + (wTarget - wFrom) * k;
+    line.style.transform = `translate(${540 - wNow / 2}px, ${900}px)`;
+    return;
+  }
+
+  if (t < T_AT) {
+    /* ===== ráfaga del logo ===== */
+    const i = Math.floor((t - T_LOGO) / DF);
+    if (i < FL.length) {
+      const [b, lc, shape, sc] = FL[i];
+      $("bg").style.background = b;
+      const tl = t - T_LOGO - i * DF;
+      if (shape === 1) { // círculo grande detrás
+        sh1.style.display = "block"; sh1.style.background = sc;
+        const r = 560; sh1.style.width = sh1.style.height = r * 2 + "px"; sh1.style.left = 540 - r + "px"; sh1.style.top = 960 - r + "px";
+        sh1.style.transform = `scale(${0.96 + 0.04 * outCubic(tl / DF)})`;
+      } else if (shape === 2) { // dos círculos cruzados
+        sh1.style.display = sh2.style.display = "block"; sh1.style.background = sh2.style.background = sc;
+        const r = 330, d = 40 + 30 * (tl / DF);
+        [[sh1, -1], [sh2, 1]].forEach(([s, sg]) => { s.style.width = s.style.height = r * 2 + "px"; s.style.left = 540 - r + sg * (r - 60) + "px"; s.style.top = 960 - r - sg * d + "px"; s.style.transform = ""; });
+        sh2.style.opacity = 0.75;
+      }
+      setLogo("m", lc, 330);
+      logo.style.transform = `scale(${1 + 0.05 * (tl / DF)})`;
+    } else {
+      // logo completo
+      const tl = t - T_FULL;
+      $("bg").style.background = C.or;
+      setLogo("apilado", C.cr, 290);
+      const s = outBack(P(tl, 0, 0.45), 1.6);
+      logo.style.transform = `scale(${0.85 + 0.15 * s})`;
+      logo.style.opacity = P(tl, 0, 0.15);
+    }
+    return;
+  }
+
+  /* ===== @ y cierre ===== */
+  logo.style.opacity = 1;
+  const tl = t - T_AT;
+  $("bg").style.background = C.br;
+  at.style.display = "block";
+  const g = inOutCubic(P(tl, 1.0, 0.9));           // crece el círculo
+  let txt;
+  if (tl < 0.35) txt = "a"; else if (tl < 1.55) txt = "@";
+  else { const n = Math.floor(P(tl, 1.55, 0.75) * (HANDLE.length - 1)); txt = HANDLE.slice(0, 1 + n); }
+  at.textContent = txt;
+  // color del texto: rosa/durazno sobre marrón, marrón cuando ya creció el círculo
+  at.style.color = g > 0.55 ? C.br : C.pe;
+  at.style.opacity = outCubic(P(tl, 0, 0.25));
+  const pop = tl < 0.6 ? 1 + 0.12 * Math.sin(P(tl, 0.35, 0.25) * Math.PI) : 1;
+  const ww = at.offsetWidth;
+  at.style.transform = `translate(${540 - ww / 2}px, ${905}px) scale(${pop})`;
+  if (tl > 0.95) {
+    circ.style.display = "block"; circ.style.background = C.pe;
+    const r = 30 + g * 1150;
+    circ.style.width = circ.style.height = r * 2 + "px"; circ.style.left = 540 - r + "px"; circ.style.top = 960 - r + "px";
+    circ.style.filter = `blur(${(1 - g) * 26}px)`;
+  }
+  const endFade = P(t, DURATION - 0.01, 0.01);
+}
+
+function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920, 1); $("stage").style.transform = s < 1 ? `scale(${s})` : ""; }
+window.addEventListener("load", () => {
+  document.fonts.ready.then(() => {
+    // precarga de máscaras
+    Promise.all(["m", "apilado"].map(n => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `img/${n}.png`; }))).then(() => {
+      measure();
+      window.tl = { seek: render, duration: DURATION };
+      render(0); fit(); addEventListener("resize", fit);
+      const q = new URLSearchParams(location.search);
+      if (!q.has("render")) { const st = performance.now(); const loop = () => { render(((performance.now() - st) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+    });
+  });
+});
+</script>
+</body>
+</html>

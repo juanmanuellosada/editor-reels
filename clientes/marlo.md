@@ -16,3 +16,10 @@
 - Cortar las tomas repetidas y confirmar las palabras dudosas.
 - La portada del kit dice "30 días para dejar de improvisar" (blanco con contorno naranja y caja naranja).
 - Ejemplos de spec: `herramientas/lote/ejemplos/spec_*.json`.
+
+**Identidad de marca (manual en `~/Descargas/comunica` de la PC de Juanma, dic. 2026):**
+- Paleta: naranja `#fa5c04`, naranja claro `#fc8c4c`, rojo-naranja `#ff4b00`, marrón `#371a09`, durazno `#ffc986`, crema `#faf0e7`.
+- Logos (máscaras PNG recoloreables) en `clientes/logos/marlo/`: `m.png` (isotipo "!m"), `apilado.png` (marlo/comunica), `horizontal.png` (marlo | comunica).
+- Tipografía para textos de servicios: **Archivo Narrow Bold** (pidieron "Hacemos..." en regular + palabra en bold).
+- Servicios: Diseño, Estrategia, Web, Edición, Meta Ads.
+- Reel de marca de referencia: `proyectos/marlo-hacemos`.
