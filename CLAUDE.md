@@ -110,7 +110,7 @@ Las notas técnicas que conviene recordar están en la sección "Detalles técni
 
 | Fecha | Cliente | Trabajo | Proyecto |
 |---|---|---|---|
-| 2026-12-22 | Marlo | Reel animado "Hacemos... Diseño / Estrategia / Web / Edición / Meta Ads" + ráfaga del isotipo m + cierre @marlocomunica (Archivo Narrow) | `proyectos/marlo-hacemos` |
+| 2026-12-22 | Marlo | Reel animado "Hacemos... Diseño / Estrategia / Web / Edición / Meta Ads" + ráfaga del isotipo m + cierre @marlocomunica (Archivo Narrow). Movimiento como la referencia: "Hacemos..." se tipea, se corre a la izquierda y queda fijo; cada palabra cae desde arriba y sale cayendo | `proyectos/marlo-hacemos` |
 | 2026-12-18 | Belén Roo | "Plan de pago antes de julio" rehecho con fondo beige (texto oscuro, cajas negras en vez de blancas) | `proyectos/belen-plan-de-pago-beige` |
 | 2026-12-18 | Belén Roo | "Motivos de exclusión" rehecho con fondo todo celeste (sin rosa; dos tonos de celeste para las transiciones) | `proyectos/belen-motivos-celeste` |
 | 2026-12-18 | Belén Roo | Reel animado "Plan de pago antes de julio" (calendario 30/06/2027, pausa de juicios/embargos, deuda con intereses, cierre WhatsApp) | `proyectos/belen-plan-de-pago` |

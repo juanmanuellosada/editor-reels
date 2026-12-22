@@ -12,7 +12,8 @@ html, body { margin:0; background:#111; }
 .bg { position:absolute; inset:0; }
 .line { position:absolute; left:0; top:0; white-space:nowrap; font-size:104px; line-height:1; letter-spacing:-0.005em; }
 .line .h { font-weight:400; }
-.line .w { font-weight:700; display:inline-block; }
+.line .w { font-weight:700; display:inline-block; margin-left:6px; }
+.line .h span { display:inline-block; white-space:pre; }
 .logo { position:absolute; left:50%; top:50%; -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
 .shape { position:absolute; border-radius:50%; }
 .at { position:absolute; left:0; top:0; white-space:nowrap; font-weight:700; font-size:110px; line-height:1; }
@@ -24,13 +25,13 @@ html, body { margin:0; background:#111; }
   <div class="shape" id="sh1"></div>
   <div class="shape" id="sh2"></div>
   <div class="logo" id="logo"></div>
-  <div class="line" id="line"><span class="h" id="hac">Hacemos...</span><span class="w" id="word"></span></div>
+  <div class="line" id="line"><span class="h" id="hac"></span><span class="w" id="word"></span></div>
   <div class="shape" id="circ"></div>
   <div class="at" id="at"></div>
 </div>
 <script src="img/masks.js"></script>
 <script>
-const DURATION = 13.0;
+const DURATION = 13.45;
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const P = (t, a, d) => clamp((t - a) / d);
@@ -40,7 +41,8 @@ const outBack = (x, s = 1.7) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(
 const C = { or:"#fa5c04", or2:"#fc8c4c", red:"#ff4b00", br:"#371a09", pe:"#ffc986", cr:"#faf0e7" };
 
 /* ---------- 1. Hacemos... + palabras ---------- */
-const T0 = 0.8, DW = 1.1;
+const TYPE = 0.075, TYPE_END = 0.1 + 10 * 0.075 + 0.1, T0 = 1.25, DW = 1.1;
+let XA = 0; const CW = [];
 const WORDS = [
   ["Diseño",     C.pe,  C.br, C.br],
   ["Estrategia", C.or,  C.cr, C.cr],
@@ -62,8 +64,11 @@ const HANDLE = "@marlocomunica";
 const W = [];  // anchos medidos
 function measure() {
   const l = $("line"), w = $("word");
+  const h = $("hac"); h.innerHTML = [..."Hacemos..."].map(c => `<span>${c}</span>`).join("");
+  [...h.children].forEach((c, j) => CW[j] = c.getBoundingClientRect().width);
   w.textContent = ""; W.hac = l.offsetWidth;
   WORDS.forEach((x, i) => { w.textContent = x[0]; W[i] = l.offsetWidth; });
+  XA = 540 - Math.max(...WORDS.map((x, i) => W[i])) / 2;  // queda fijo: centrado con la palabra más larga
 }
 
 function setLogo(img, color, h) {
@@ -83,32 +88,35 @@ function render(t) {
   line.style.display = "none"; logo.style.transform = "";
 
   if (t < T_LOGO) {
-    /* ===== Hacemos... ===== */
-    line.style.display = "block";
-    let i = Math.floor((t - T0) / DW);
-    let bg = C.br, fh = C.pe, fw = C.pe;
-    let wTarget = W.hac, wFrom = W.hac, k = 1, txt = "", wo = 0, blur = 0, dx = 0;
-    if (t < T0) {
-      // "Hacemos..." aparece
-      const a = outCubic(P(t, 0.05, 0.5));
-      line.style.opacity = a; line.style.filter = `blur(${(1 - a) * 10}px)`;
-    } else {
-      line.style.opacity = 1; line.style.filter = "";
+    /* ===== Hacemos... (se tipea, se corre a la izquierda y las palabras caen desde arriba) ===== */
+    line.style.display = "block"; line.style.opacity = 1; line.style.filter = "";
+    const chars = $("hac").children;
+    let bg = C.br, fh = C.pe, fw = C.pe, txt = "", wo = 0, blur = 0, dy = 0;
+    // tipeo letra por letra
+    let wTyped = 0;
+    for (let j = 0; j < chars.length; j++) {
+      const a = P(t, 0.1 + j * TYPE, 0.12);
+      chars[j].style.opacity = a;
+      if (j < chars.length) wTyped += CW[j] * outCubic(P(t, 0.1 + j * TYPE, 0.1));
+    }
+    // mientras se tipea queda centrado; después se desliza hasta su lugar fijo
+    const xCenter = 540 - wTyped / 2;
+    const k = inOutCubic(P(t, TYPE_END - 0.05, T0 + 0.35 - TYPE_END));
+    const x = xCenter + (XA - xCenter) * k;
+    if (t >= T0) {
+      const i = Math.min(WORDS.length - 1, Math.floor((t - T0) / DW));
       const [w, b, h, c] = WORDS[i]; bg = b; fh = h; fw = c; txt = w;
       const tl = t - T0 - i * DW;
-      k = outCubic(P(tl, 0, 0.38)); wFrom = W.hac; wTarget = W[i];
-      wo = P(tl, 0.02, 0.4); blur = (1 - outCubic(P(tl, 0, 0.42))) * 14; dx = (1 - outCubic(P(tl, 0, 0.45))) * 70;
-      // salida: la palabra se desvanece antes del corte
-      const out = P(tl, DW - 0.18, 0.18);
-      wo *= 1 - out; blur += out * 12;
-      if (out > 0) k = 1 - inOutCubic(out);
+      const e = outCubic(P(tl, 0, 0.32));
+      wo = P(tl, 0, 0.22); blur = (1 - e) * 10; dy = -(1 - e) * 70;     // cae desde arriba
+      const out = P(tl, DW - 0.2, 0.2);                                  // sale cayendo y se apaga
+      if (out > 0) { wo *= 1 - out; blur += out * 8; dy += out * 26; }
     }
     $("bg").style.background = bg;
     $("hac").style.color = fh; word.style.color = fw;
     word.textContent = txt;
-    word.style.opacity = wo; word.style.filter = `blur(${blur}px)`; word.style.transform = `translateX(${dx}px)`;
-    const wNow = wFrom + (wTarget - wFrom) * k;
-    line.style.transform = `translate(${540 - wNow / 2}px, ${900}px)`;
+    word.style.opacity = wo; word.style.filter = `blur(${blur}px)`; word.style.transform = `translateY(${dy}px)`;
+    line.style.transform = `translate(${x}px, 900px)`;
     return;
   }
 
